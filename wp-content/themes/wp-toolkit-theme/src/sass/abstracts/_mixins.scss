@@ -1,0 +1,14 @@
+@use "themeSettings" as *;
+
+@mixin for-mobile {
+  @media (max-width: $mobileWidth) { @content; }
+}
+@mixin for-tablet {
+  @media (max-width: $tabletWidth) { @content; }
+}
+@mixin for-desktop {
+  @media (max-width: $desktopWidth) { @content; }
+}
+@mixin for-desktop-lg {
+  @media (min-width: $desktopWidth) { @content; }
+}

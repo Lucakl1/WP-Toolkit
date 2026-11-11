@@ -1,0 +1,45 @@
+<?php
+
+add_action( "after_setup_theme", function () {
+    add_theme_support( "post-thumbnails" );
+    add_theme_support( "title-tag" );
+    add_theme_support( "editor-styles" );
+    add_editor_style( "assets/css/editor-main.css" );
+    add_theme_support( "wp-block-styles" );
+    add_theme_support( "responsive-embeds" );
+});
+
+add_filter( "render_block", function ( $block_content ) {
+    return str_replace( "%%THEME_URI%%", get_template_directory_uri(), $block_content );
+} );
+
+// Erstat %%THEME_URI%% i template-filer ved indlæsning fra disk.
+// Dækker både frontend (render_block) og block-editor (get_block_template*).
+add_filter( "get_block_template", function ( $block_template ) {
+    if ( $block_template && isset( $block_template->content ) ) {
+        $block_template->content = str_replace( "%%THEME_URI%%", get_template_directory_uri(), $block_template->content );
+    }
+    return $block_template;
+} );
+
+//theme templates
+add_filter( "get_block_templates", function ( $block_templates ) {
+    $theme_uri = get_template_directory_uri();
+    foreach ( $block_templates as $template ) {
+        if ( isset( $template->content ) ) {
+            $template->content = str_replace( "%%THEME_URI%%", $theme_uri, $template->content );
+        }
+    }
+    return $block_templates;
+} );
+
+//theme script and styles
+add_action( "enqueue_block_assets", function () {
+    $ver = wp_get_theme()->get( "Version" );
+
+    //css
+    wp_enqueue_style("wp-toolkit-main-css", get_template_directory_uri() . "/assets/css/main.css", [], $ver);
+    //js
+    wp_enqueue_script_module("wp-toolkit-main-js", get_template_directory_uri() . "/assets/js/main.js", [], $ver);
+} );
+

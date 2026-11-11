@@ -1,0 +1,17 @@
+{
+  "name": "WP-toolkit theme",
+  "version": "0.1.0",
+  "description": "A theme ready to set up, uses scss fore easier styling and compresses both css and js",
+  "author": "Luca E. Klæø",
+  "license": "GPL-2.0-or-later",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.js",
+    "dev": "node esbuild.js --dev"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "esbuild-sass-plugin": "^3.7.0",
+    "sass": "^1.108.0"
+  }
+}

@@ -1,0 +1,30 @@
+# OS or IDE
+.DS_Store
+.thumb
+.vscode/*
+.idea/
+
+# Settings fore vscode extensions i want to keep
+!.vscode/settings.json
+!.vscode/sftp_exampel.json
+
+# Env files
+*.env
+.env*
+!.env.example
+
+# Build files
+**/build
+**/node_modules
+wp-content/themes/wp-toolkit-theme/assets/css
+wp-content/themes/wp-toolkit-theme/assets/js
+wp-content/themes/wp-toolkit-theme/assets/fonts/*
+
+# WP files
+wp-content/*
+!wp-content/themes
+wp-content/themes/*
+!wp-content/plugins
+wp-content/plugins/*
+!wp-content/themes/wp-toolkit-theme
+!wp-content/plugins/wp-toolkit-blocks

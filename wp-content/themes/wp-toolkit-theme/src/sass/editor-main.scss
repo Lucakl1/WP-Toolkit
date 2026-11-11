@@ -1,0 +1,6 @@
+@use "abstracts/index" as *;
+
+.editor-post-title {
+  font-size: var(--wp--preset--font-size--h1, 48px);
+  padding-bottom: 64px;
+}

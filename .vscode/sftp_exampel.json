@@ -1,0 +1,33 @@
+{
+    "name": "Name",
+    "host": "Server_host",
+    "protocol": "sftp",
+    "port": 22,
+    "username": "Server_username",
+    "password": "Server_password",
+    "remotePath": "/public_html/",
+    "watcher": {
+        "files": "wp-content/{themes/wp-toolkit-theme/{assets,templates}/**,themes/wp-toolkit-theme/{functions.php,theme.json,screenshot.png,style.css},plugins/wp-toolkit-blocks/{build/**,wp-toolkit-blocks.php}}",
+        "autoUpload": true,
+        "autoDelete": false
+    },
+    "ignore": [
+        ".vscode",
+        ".git",
+        ".DS_Store",
+        ".env*",
+        "*.env",
+        "**/node_modules/**",
+        "**/src/**",
+        "**/package.json",
+        "**/package-lock.json",
+        "**/esbuild.js",
+        "**/eslint.config.cjs",
+        "docker-compose.yml",
+        "README.md",
+        "LICENSE"
+    ],
+    "uploadOnSave": true,
+    "useTempFile": false,
+    "openSsh": false
+}

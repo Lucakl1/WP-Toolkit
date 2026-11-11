@@ -1,0 +1,11 @@
+@use "abstracts/index" as *;
+
+@use "core/main";
+@use "core/video";
+@use "core/image";
+
+@use "modules/moduleName";
+
+@use "templates/body";
+@use "templates/footer";
+@use "templates/header";

@@ -1,0 +1,225 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "custom": false,
+      "customDuotone": false,
+      "customGradient": false,
+      "defaultDuotone": false,
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "background-gray",  "color": "#EBEBEB", "name": "Gray" },
+        { "slug": "Normal Tekst",     "color": "#090909", "name": "Normal Tekst" },
+        { "slug": "brand-1",          "color": "#B7A0E8", "name": "Brand 1 – Lilla" },
+        { "slug": "brand-1-tekst",    "color": "#252525", "name": "Brand Tekst 1 – Black" },
+        { "slug": "brand-2",          "color": "#024F52", "name": "Brand 2 – Grøn" },
+        { "slug": "brand-2-tekst",    "color": "#FFfffF", "name": "Brand Tekst 2 – Hvid" },
+        { "slug": "brand-3",          "color": "#FAFAC6", "name": "Brand 3 – Gul" },
+        { "slug": "brand-3-tekst",    "color": "#252525", "name": "Brand Tekst 3 – Sort" },
+        { "slug": "Sort",    "color": "#000", "name": "Sort" },
+        { "slug": "Hvid",    "color": "#fff", "name": "Hvid" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false,
+      "fontFamilies": [
+        {
+          "slug": "system",
+          "name": "System Font",
+          "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        },
+        {
+          "slug": "mark-pro",
+          "name": "Mark Pro",
+          "fontFamily": "'Mark Pro', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "100",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Thin.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Thin.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "100",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-ThinItalic.woff2",
+                "file:./assets/fonts/markpro/MarkPro-ThinItalic.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Book.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Book.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "300",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-BookItalic.woff2",
+                "file:./assets/fonts/markpro/MarkPro-BookItalic.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro.woff2",
+                "file:./assets/fonts/markpro/MarkPro.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "400",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Italic.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Italic.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Medium.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Medium.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-MediumItalic.woff2",
+                "file:./assets/fonts/markpro/MarkPro-MediumItalic.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Bold.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Bold.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "700",
+              "fontStyle": "italic",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-BoldItalic.woff2",
+                "file:./assets/fonts/markpro/MarkPro-BoldItalic.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "800",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Heavy.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Heavy.otf"
+              ]
+            },
+            {
+              "fontFamily": "Mark Pro",
+              "fontWeight": "900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/markpro/MarkPro-Black.woff2",
+                "file:./assets/fonts/markpro/MarkPro-Black.otf"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs",      "size": "0.75rem",   "name": "XS – h7 (12px)" },
+        { "slug": "legal",   "size": "0.75rem", "name": "Legal – footer (12px)" },
+        { "slug": "body",    "size": "1rem",      "name": "Body – h6 (16px)" },
+        { "slug": "lead",    "size": "1.125rem",  "name": "Lead – h5 (18px)" },
+        { "slug": "h4",      "size": "1.5rem", "name": "H4 – h4 (24px)" },
+        { "slug": "h3",      "size": "1.875rem",  "name": "H3 – h3 (30px)" },
+        { "slug": "intro",   "size": "2rem",      "name": "Intro – stor brødtekst (32px)" },
+        { "slug": "h2",      "size": "2.5rem",    "name": "H2 – h2 (40px)" },
+        { "slug": "h1",      "size": "2.8125rem", "name": "H1 – h1 (45px)" },
+        { "slug": "counter", "size": "3.75rem", "name": "Counter (60px)" }
+      ]
+    },
+    "spacing": {
+      "customSpacingSize": true,
+      "spacingScale": {
+        "operator": "*",
+        "increment": 1.5,
+        "steps": 7,
+        "mediumStep": 1.5,
+        "unit": "rem"
+      },
+      "spacingSizes": [
+        { "slug": "20", "size": "0.5rem",  "name": "XS" },
+        { "slug": "30", "size": "1rem",    "name": "S" },
+        { "slug": "40", "size": "1.5rem",  "name": "M" },
+        { "slug": "50", "size": "2rem",    "name": "L" },
+        { "slug": "60", "size": "3rem",    "name": "XL" },
+        { "slug": "70", "size": "5rem",    "name": "2XL" }
+      ],
+      "padding": true,
+      "margin": true,
+      "blockGap": true
+    },
+    "useRootPaddingAwareAlignments": true,
+    "layout": {
+      "contentSize": "var(--cphd-theme--global--size, 1440px)"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--cphd-theme--global--background-color, #fff)",
+      "text": "var(--cphd-theme--global--color, #090909)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--mark-pro)",
+      "fontSize": "var(--wp--preset--font-size--body)",
+      "lineHeight": "1.2"
+    },
+    "spacing": {
+      "blockGap": "0",
+      "padding": {
+        "left": "var(--cphd-theme--global--padding-side)",
+        "right": "var(--cphd-theme--global--padding-side)"
+      }
+    },
+    "elements": {
+      "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--h1)", "fontWeight": "400", "lineHeight": "1.2" } },
+      "h2": { "typography": { "fontSize": "var(--wp--preset--font-size--h2)", "fontWeight": "400", "lineHeight": "1.2" } },
+      "h3": { "typography": { "fontSize": "var(--wp--preset--font-size--h3)", "fontWeight": "400", "lineHeight": "1.2" } },
+      "h4": { "typography": { "fontSize": "var(--wp--preset--font-size--h4)", "fontWeight": "400", "lineHeight": "1.3" } }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+//Breakpoints fore the mixins
+$mobileWidth: 768px;
+$tabletWidth: 980px;
+$desktopWidth: 1440px;
+
+//Padding outside a section
+//This means no coloring can be on the padding, only the sites background color
+$Padding: 64px;
+$PaddingMobile: 16px;
+
+//Padding and size inside a section
+//This means coloring and images can fill out
+$contentWidth: 1280px;
+$paddingContent: 32px;
+$paddingContentMobile: 16px;
+
+$backgroundColor: #fff;
+$textColor: #090909;

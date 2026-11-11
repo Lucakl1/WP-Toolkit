@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpt/exampel",
+	"version": "0.1.0",
+	"title": "WPT Exampel",
+	"category": "wpt",
+	"icon": "smiley",
+	"description": "A responsive exampel module",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "wpt-exampel",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"generatedCSS": {
+			"type": "string",
+			"default": ""
+		},
+		"breakPoints": {
+			"type": "object",
+			"default": {
+				"tablet": 980,
+				"mobile": 768
+			}
+		},
+		"responsiveStyles": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"color": "",
+					"font-size": "",
+					"display": "",
+					".texts": {
+						"font-weight": ""
+					}
+				}
+			}
+		},
+		"paragraph": {
+			"type": "string",
+			"default": ""
+		}
+	}
+}
