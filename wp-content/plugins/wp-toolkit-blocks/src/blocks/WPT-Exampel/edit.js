@@ -33,7 +33,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
         }
     }, [css, generatedCSS]);
     const editorCSS = `body [data-block="${clientId}"].wp-block{${css}}`;
-    console.log(css);
 
     //Importing helper functions fore responsive styles
     const responsiveHelperFunctions = useResponsiveStyles(attributes, setAttributes, currentBreakpoint, responsiveness);
@@ -63,7 +62,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
                 <PanelBody
                     className="__settings-panel"
-                    title={"Settings"}
+                    title="Settings"
                     initialOpen={true}
                 >
                     <TextareaControl
@@ -81,6 +80,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             "padding-left",
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
+                        corners={true}
                     />
 
                     <WPTTextControl

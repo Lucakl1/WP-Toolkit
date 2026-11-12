@@ -103,13 +103,13 @@ function useResponsiveStyles(attributes, setAttributes, currentBreakpoint, respo
      * Whether the current breakpoint has its own value or is the widest setting.
      *
      * @param {string} property - The CSS property, e.g. "font-size"
-     * @return {bool} Returns false if on desktop (widest mode) or if is set
+     * @return {bool} Returns false if is set
      */
     function hasOwnResponsiveStyle(property) {
         //if we are on the widest setting we can't reset the style
-        if (currentBreakpoint === responsiveness[0].value) {
-            return false;
-        }
+        // if (currentBreakpoint === responsiveness[0].value) {
+        //     return false;
+        // }
 
         let value = responsiveStyles?.[currentBreakpoint];
         for (const key of property.split("/")) {

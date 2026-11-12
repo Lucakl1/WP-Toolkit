@@ -19,16 +19,18 @@ function labelWithInfoBox(labelText, TooltipText, TooltipTextLine2 = null) {
     return (
         <div style={{ whiteSpace: "nowrap", fontSize: "0.7rem", fontWeight: "600", textTransform: "uppercase", color: colors.labelBlack, margin: "0" }}>
             {labelText}
-            <Tooltip text={
-                <div style={{ textAlign: "start" }}>
-                    {TooltipText}
-                    {TooltipTextLine2 && (<><br/>{TooltipTextLine2}</>)}
-                </div>
-            }>
-                <span style={{ color: "#fff", padding: "2px", borderRadius: "10px", background: "#667085", fontSize: "10px", width: "10px", height: "10px", display: "inline-flex", justifyContent: "center", alignItems: "center", marginLeft: "4px", verticalAlign: "top", cursor: "help" }}>
-                        ?
-                </span>
-            </Tooltip>
+            { TooltipText && (
+                <Tooltip text={
+                    <div style={{ textAlign: "start" }}>
+                        {TooltipText}
+                        {TooltipTextLine2 && (<><br/>{TooltipTextLine2}</>)}
+                    </div>
+                }>
+                    <span style={{ color: "#fff", padding: "2px", borderRadius: "10px", background: "#667085", fontSize: "10px", width: "10px", height: "10px", display: "inline-flex", justifyContent: "center", alignItems: "center", marginLeft: "4px", verticalAlign: "top", cursor: "help" }}>
+                            ?
+                    </span>
+                </Tooltip>
+            )}
         </div>
     );
 };

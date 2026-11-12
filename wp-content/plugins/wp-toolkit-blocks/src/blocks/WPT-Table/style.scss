@@ -1,0 +1,42 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-wpt-table {
+    border-spacing: 0;
+    border-collapse: collapse;
+
+	th,td {
+        padding: 0.5rem 1rem;
+        border: 1px solid #333;
+        // Use the "Border Width" setting, or 1px if it isn't set
+        // --b-tw = border top width, --b-rw = right, --b-bw = bottom, --b-lw = left
+        border-width: var(--b-tw, 1px) var(--b-rw, 1px) var(--b-bw, 1px) var(--b-lw, 1px);
+        text-align: left;
+    }
+
+    thead tr th {
+        border-top-width: var(--o-bw, var(--b-tw, 1px));
+    }
+    th:first-child, td:first-child {
+        border-left-width: var(--o-bw, var(--b-lw, 1px));
+    }
+    th:last-child, td:last-child  {
+        border-right-width: var(--o-bw, var(--b-rw, 1px));
+    }
+    tbody tr:last-child td {
+        border-bottom-width: var(--o-bw, var(--b-bw, 1px));
+    }
+
+    tbody tr:nth-child(odd) {
+        background-color: var(--second-row-bg-color, inherit);
+        color: var(--second-row-color, inherit);
+    }
+    tbody td:nth-child(odd) {
+        background-color: var(--second-column-bg-color, inherit);
+        color: var(--second-column-color, inherit);
+    }
+}

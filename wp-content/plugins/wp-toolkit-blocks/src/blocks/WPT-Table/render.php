@@ -36,18 +36,18 @@ $block_props = get_block_wrapper_attributes([
     <?php if ($headerRow) : ?>
         <thead>
             <tr>
-                <?php for ($column = 0; $column <= $columns; $column++) : ?>
-                    <th><?= esc_html($cells[$column][0]) ?></th>
+                <?php for ($column = 0; $column < $columns; $column++) : ?>
+                    <th><?= esc_html($cells[$column][0] ?? "") ?></th>
                 <?php endfor; ?>
             </tr>
         </thead>
     <?php endif; ?>
     <tbody>
         <?php // The header row counts as one of the rows, so the body starts at row 2 when it is shown ?>
-        <?php for ($row = $headerRow ? 1 : 0; $row <= $rows; $row++) : ?>
+        <?php for ($row = $headerRow ? 1 : 0; $row < $rows; $row++) : ?>
             <tr>
-                <?php for ($column = 0; $column <= $columns; $column++) : ?>
-                    <td><?= esc_html($cells[$column][$row]) ?></td>
+                <?php for ($column = 0; $column < $columns; $column++) : ?>
+                    <td><?= esc_html($cells[$column][$row] ?? "") ?></td>
                 <?php endfor; ?>
             </tr>
         <?php endfor; ?>

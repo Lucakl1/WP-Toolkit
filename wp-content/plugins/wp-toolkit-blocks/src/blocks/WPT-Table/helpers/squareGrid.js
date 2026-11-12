@@ -18,9 +18,12 @@ function useSquaresButtons(attributes, setAttributes){
         let maxRows = 10;
         let maxColumns = 10;
 
+        const minRowsShown = 4;
+        const minColumnsShown = 4;
+
         if (!addAllSquears) {
-            maxRows = Math.min(Math.max(hovered?.rows ?? 0, rows) + 1, maxRows);
-            maxColumns = Math.min(Math.max(hovered?.columns ?? 0, columns) + 1, maxColumns);
+            maxRows = Math.min(Math.max(hovered?.rows ?? 0, rows, minRowsShown) + 1, maxRows);
+            maxColumns = Math.min(Math.max(hovered?.columns ?? 0, columns, minColumnsShown) + 1, maxColumns);
         }
 
         const squares = [];

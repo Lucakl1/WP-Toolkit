@@ -1,12 +1,12 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "wpt/tabel",
+	"name": "wpt/table",
 	"version": "0.1.0",
-	"title": "WPT Tabel",
+	"title": "WPT Table",
 	"category": "wpt",
 	"icon": "editor-table",
-	"description": "A resposive tabel module",
+	"description": "A resposive table module",
 	"example": {},
 	"supports": {
 		"html": false
@@ -33,17 +33,17 @@
 			"type": "object",
 			"default": {
 				"desktop": {
-					"background": ""
+					"width": "100%"
 				}
 			}
 		},
 		"columns": {
 			"type": "number",
-			"default": 0
+			"default": 5
 		},
 		"rows": {
 			"type": "number",
-			"default": 0
+			"default": 5
 		},
 		"headerRow": {
 			"type": "boolean",

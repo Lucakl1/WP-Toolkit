@@ -206,20 +206,41 @@ export { WPTSelector };
  *
  * @param {Object}  props                           - Component props
  * @param {string}  props.label                     - The label shown above the fields, for tooltip use helper function labelWithInfoBox()
- * @param {Array}   props.styleNames                - The 4 CSS properties in the order top, right, bottom, left. Use / for child styles (e.g. "p/padding-top")
+ * @param {Array}   props.styleNames                - The 4 CSS properties in the order top, right, bottom, left | Top left, Top right, Bottom left, Bottom right. Use / for child styles (e.g. "p/padding-top")
  * @param {Object}  props.responsiveHelperFunctions - The object returned from useResponsiveStyles
  * @param {string}  [props.suffix="px"]             - (Optional) The unit added to plain numbers on blur, e.g. "rem" or "%"
  * @param {boolean} [props.corners=false]           - (Optional) Use corner names (Top left, Top right...) as labels, e.g. for border-radius
  * @return {JSX.Element} The 4 text fields in a 2 by 2 grid
  */
 function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = "px", corners = false }) {
-    const names = corners ? ["Top left", "Top right", "Bottom right", "Bottom left"] : ["Top", "Right", "Bottom", "Left"];
+    const names = corners ? ["Top left", "Top right", "Bottom left", "Bottom right"] : ["Top", "Right", "Bottom", "Left"];
 
     // Make one text field per side/corner
     const textFields = [];
     for (let i = 0; i < styleNames.length; i++) {
+
+        let gridColumn = "auto";
+        let gridRow = "auto";
+        let marginBottom = "0";
+        switch (i) {
+            case 0: gridColumn = "3 / 7"; gridRow = "2"; marginBottom = "-8px"; break;
+            case 1: gridColumn = "5 / 9"; gridRow = "3"; marginBottom = "-8px"; break;
+            case 2: gridColumn = "3 / 7"; gridRow = "4"; break;
+            case 3: gridColumn = "1 / 5"; gridRow = "3"; marginBottom = "-8px"; break;
+        }
+
+        const inputStyle = corners ? {
+            //Cornors style
+            marginBottom: i < 2 ? "-8px" : "0",
+        } : {
+            //Not cornors style
+            marginBottom,
+            gridColumn,
+            gridRow,
+        };
+
         textFields.push(
-            <div key={ styleNames[i] } style={{ marginBottom: i < 2 ? "-8px" : "0" }}>
+            <div key={ styleNames[i] } style={ inputStyle }>
                 <WPTTextControl
                     key={ styleNames[i] }
                     label={ names[i] }
@@ -232,7 +253,12 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = 
     }
 
     return (
-        <div style={{ position: "relative", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 1rem" }}>
+        <div style={{
+            position: "relative",
+            display: "grid",
+            gridTemplateColumns: corners ? "1fr 1fr" : "repeat(8, 1fr)",
+            gap: "0 1rem",
+        }}>
             <p style={{ gridColumn: "1 / -1", marginBottom: "0.5rem" }}>
                 { label }
             </p>
