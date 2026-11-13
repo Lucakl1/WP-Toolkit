@@ -25,25 +25,32 @@ function useResponsiveStyles(attributes, setAttributes, currentBreakpoint, respo
      * Saves a style on the current breakpoint.
      * If you want a child style use / to seperate them (e.g. p/font-size --> "p":{"font-size": value})
      *
-     * @param {string} property - The CSS property, e.g. "font-size"
-     * @param {string} value    - The value to save
+     * Can also save the same value to several styles at once by giving an array of properties.
+     *
+     * @param {string|Array} properties - The CSS property, e.g. "font-size", or an array, e.g. ["padding-top", "padding-bottom"]
+     * @param {string}       value      - The value to save
      */
-    function setResponsiveStyle(property, value) {
-        // "border/top/width" on tablet → ["tablet", "border", "top", "width"]
-        const keys = [currentBreakpoint, ...property.split("/")];
-        const lastKey = keys.pop();
+    function setResponsiveStyle(properties, value) {
+        // Allow both a single property and an array of properties
+        const propertyList = Array.isArray(properties) ? properties : [properties];
 
         // A refrende to the whole style "tree"
         const newStyles = { ...responsiveStyles };
 
-        // A new referende but one we edit
-        let current = newStyles;
-        //"walk" down the "tree"
-        for (const key of keys) {
-            current[key] = { ...current[key] };
-            current = current[key];
+        for (const property of propertyList) {
+            // "border/top/width" on tablet → ["tablet", "border", "top", "width"]
+            const keys = [currentBreakpoint, ...property.split("/")];
+            const lastKey = keys.pop();
+
+            // A new referende but one we edit
+            let current = newStyles;
+            //"walk" down the "tree"
+            for (const key of keys) {
+                current[key] = { ...current[key] };
+                current = current[key];
+            }
+            current[lastKey] = value;
         }
-        current[lastKey] = value;
 
         setAttributes({ responsiveStyles: newStyles });
     }
@@ -77,24 +84,31 @@ function useResponsiveStyles(attributes, setAttributes, currentBreakpoint, respo
     /**
      * Removes a style from the current breakpoint, so it inherits from the nearest larger one again.
      *
-     * @param {string} property - The CSS property, e.g. "font-size"
+     * Can also reset several styles at once by giving an array of properties.
+     *
+     * @param {string|Array} properties - The CSS property, e.g. "font-size", or an array, e.g. ["padding-top", "padding-bottom"]
      */
-    function resetResponsiveStyle(property) {
-        // "border/top/width" on tablet → ["tablet", "border", "top", "width"]
-        const keys = [currentBreakpoint, ...property.split("/")];
-        const lastKey = keys.pop();
+    function resetResponsiveStyle(properties) {
+        // Allow both a single property and an array of properties
+        const propertyList = Array.isArray(properties) ? properties : [properties];
 
         // A reference to the whole style "tree"
         const newStyles = { ...responsiveStyles };
 
-        // A new reference but one we edit
-        let current = newStyles;
-        //"walk" down the "tree"
-        for (const key of keys) {
-            current[key] = { ...current[key] };
-            current = current[key];
+        for (const property of propertyList) {
+            // "border/top/width" on tablet → ["tablet", "border", "top", "width"]
+            const keys = [currentBreakpoint, ...property.split("/")];
+            const lastKey = keys.pop();
+
+            // A new reference but one we edit
+            let current = newStyles;
+            //"walk" down the "tree"
+            for (const key of keys) {
+                current[key] = { ...current[key] };
+                current = current[key];
+            }
+            delete current[lastKey];
         }
-        delete current[lastKey];
 
         setAttributes({ responsiveStyles: newStyles });
     }

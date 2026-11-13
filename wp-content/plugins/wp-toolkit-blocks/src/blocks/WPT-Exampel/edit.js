@@ -80,7 +80,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             "padding-left",
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
-                        corners={true}
                     />
 
                     <WPTTextControl
