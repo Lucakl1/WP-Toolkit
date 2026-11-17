@@ -45,6 +45,10 @@
 		"paragraph": {
 			"type": "string",
 			"default": ""
+		},
+		"image": {
+			"type": "any",
+			"default": ""
 		}
 	}
 }

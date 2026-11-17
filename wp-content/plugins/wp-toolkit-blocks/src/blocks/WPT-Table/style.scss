@@ -13,22 +13,24 @@
         padding: 0.5rem 1rem;
         border: 1px solid #333;
         // Use the "Border Width" setting, or 1px if it isn't set
-        // --b-tw = border top width, --b-rw = right, --b-bw = bottom, --b-lw = left
-        border-width: var(--b-tw, 1px) var(--b-rw, 1px) var(--b-bw, 1px) var(--b-lw, 1px);
+        // --i-b-tw = inner border top width, --i-b-rw = right, --i-b-bw = bottom, --i-b-lw = left
+        border-width: var(--i-b-tw, 1px) var(--i-b-rw, 1px) var(--i-b-bw, 1px) var(--i-b-lw, 1px);
         text-align: left;
     }
 
-    thead tr th {
-        border-top-width: var(--o-bw, var(--b-tw, 1px));
+    // --o-b-bw = outer border bottom width
+    // Outer border
+    thead tr th { //top
+        border-top-width: var(--o-b-tw, 1px);
     }
-    th:first-child, td:first-child {
-        border-left-width: var(--o-bw, var(--b-lw, 1px));
+    th:first-child, td:first-child { //left
+        border-left-width: var(--o-b-lw, 1px);
     }
-    th:last-child, td:last-child  {
-        border-right-width: var(--o-bw, var(--b-rw, 1px));
+    th:last-child, td:last-child  { //right
+        border-right-width: var(--o-b-rw, 1px);
     }
-    tbody tr:last-child td {
-        border-bottom-width: var(--o-bw, var(--b-bw, 1px));
+    tbody tr:last-child td { //bottom
+        border-bottom-width: var(--o-b-bw, 1px);
     }
 
     tbody tr:nth-child(odd) {

@@ -8,6 +8,7 @@ import metadata from "./block.json";
 import { labelWithInfoBox } from "../../js/InspectorControlsHelper";
 import { ResponsiveStyleSettings, useResponsiveStyles } from "../../js/InspectorControlsResponsiveHelpers";
 import { WPTTextControl, WPTColor, WPTSelector, WPTBoxControl } from "../../js/components/InspectorControlsStyleFields";
+import { WPTMedia } from "../../js/components/InspectorControlsFields";
 import { generateCSS } from "../../js/styleGenerator";
 
 export default function Edit({ attributes, setAttributes, clientId }) {
@@ -69,6 +70,14 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         label={"Text"}
                         value={paragraph}
                         onChange={(value) => setAttributes({ paragraph: value })}
+                    />
+
+                    <WPTMedia
+                        label={labelWithInfoBox("Image", "something here")}
+                        blockPlacement={"image"}
+                        attributes={attributes}
+                        setAttributes={setAttributes}
+                        showImage={true}
                     />
 
                     <WPTBoxControl

@@ -5,9 +5,11 @@ add_action( "after_setup_theme", function () {
     add_theme_support( "title-tag" );
     add_theme_support( "editor-styles" );
     add_editor_style( "assets/css/editor-main.css" );
-    add_theme_support( "wp-block-styles" );
     add_theme_support( "responsive-embeds" );
 });
+
+// Only load CSS for core blocks that are actually used on the page
+add_filter( "should_load_separate_core_block_assets", "__return_true" );
 
 add_filter( "render_block", function ( $block_content ) {
     return str_replace( "%%THEME_URI%%", get_template_directory_uri(), $block_content );

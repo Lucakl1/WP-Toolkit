@@ -1,9 +1,7 @@
 import { TextControl, Button, ColorPalette as ColorPicker, SelectControl } from "@wordpress/components";
 import { ColorPalette } from "@wordpress/block-editor";
 import { useRef, useState } from "@wordpress/element";
-import { cleanValue, colors } from "../InspectorControlsHelper";
-import { ReactComponent as ChainIcon } from "../../icons/Chain.svg";
-import { ReactComponent as ChainBreakIcon } from "../../icons/Chain_break.svg";
+import { cleanValue, colors, useThemeStyle } from "../InspectorControlsHelper";
 
 /**
  * Adds a unit to plain numbers, so "16" becomes "16px".
@@ -26,20 +24,47 @@ const format = (value, suffix = "px") => (value !== "" && !isNaN(value) ? `${val
  * @param {string} props.label                     - The label shown above the field, for tooltip use helper function labelWithInfoBox()
  * @param {string} props.styleName                 - The CSS property to edit. Use / for child styles (e.g. "p/font-size")
  * @param {Object} props.responsiveHelperFunctions - The object returned from useResponsiveStyles
+ * @param {Object} props.presets                   - (Optional) Choose one of the following to make the input a preset: fontSize | spacingSizes | fontFamilies | fontWeight | palette | gradients | shadows | aspectRatios
  * @param {string} [props.suffix="px"]             - (Optional) The unit added to plain numbers on blur, e.g. "rem" or "%"
  * @param {string} [props.type="text"]             - (Optional) The input type: number | text | search | date | datetime-local | email | password | tel | time | url
  * @param {Array}  [props.linkedStyleNames]        - (Optional) All the styles that should get the same value, e.g. ["padding-top", "padding-bottom"]. Defaults to only styleName
  * @return {JSX.Element} The text field with a reset button
  */
-function WPTTextControl({ label, styleName, responsiveHelperFunctions, suffix = "px", type = "text", linkedStyleNames = [styleName] }) {
+function WPTTextControl({ label, styleName, responsiveHelperFunctions, presets = "", suffix = "px", type = "text", linkedStyleNames = [styleName] }) {
     const { getResponsiveStyle, setResponsiveStyle, hasOwnResponsiveStyle, resetResponsiveStyle } = responsiveHelperFunctions;
 
     // Tracks whether the user has typed since the field got focus
     const hasChanged = useRef(false);
 
-    return (
-        <div style={{ position: "relative" }}>
+    const themeValues = useThemeStyle(presets);
 
+    // Check if the current value is one of the presets
+    const currentValue = getResponsiveStyle(styleName);
+    let currentValueIsPreset = false;
+    for (let i = 0; i < themeValues.length; i++) {
+        if (themeValues[i].value === currentValue) {
+            currentValueIsPreset = true;
+        }
+    }
+
+    // True when the user clicked the button to type a custom value
+    const [wantsCustom, setWantsCustom] = useState(false);
+    // Worked out on every render, so linked fields switch too when they get a custom value
+    const showCustomField = wantsCustom || (currentValue !== "" && !currentValueIsPreset);
+
+    let field;
+    if (themeValues.length > 0 && !showCustomField) {
+        field = (
+            <WPTSelector
+                label={ label }
+                styleName={ styleName }
+                linkedStyleNames={ linkedStyleNames }
+                responsiveHelperFunctions={ responsiveHelperFunctions }
+                options={ themeValues }
+            />
+        );
+    } else {
+        field = (
             <TextControl
                 label={ label }
                 type={ type }
@@ -63,6 +88,33 @@ function WPTTextControl({ label, styleName, responsiveHelperFunctions, suffix = 
                     setResponsiveStyle(linkedStyleNames, cleanValue(newValue));
                 }}
             />
+        );
+    }
+
+    return (
+        <div style={{ position: "relative" }}>
+
+            { field }
+
+            { presets !== "" && (
+                <Button
+                    style={{
+                        position: "absolute", top: "0", right: "16px", height: "fit-content", minWidth: "fit-content", padding: "0",
+                    }}
+                    icon={ showCustomField ? "list-view" : "admin-customizer" }
+                    label={ showCustomField ? "Use a preset" : "Custom value" }
+                    title={ showCustomField ? "Go back to the theme presets" : "Go to a custom value" }
+                    iconSize={11}
+                    onClick={() => {
+                        if (showCustomField) {
+                            setWantsCustom(false);
+                            setResponsiveStyle(linkedStyleNames, "");
+                            return;
+                        }
+                        setWantsCustom(true);
+                    }}
+                />
+            )}
 
             <Button
                 style={{
@@ -156,9 +208,10 @@ export { WPTColor };
  * @param {string} props.styleName                 - The CSS property to edit. Use / for child styles (e.g. "p/text-align")
  * @param {Object} props.responsiveHelperFunctions - The object returned from useResponsiveStyles
  * @param {Array}  props.options                   - The choices, e.g. [{ label: "Center", value: "center" }, ...]
+ * @param {Array}  [props.linkedStyleNames]        - (Optional) All the styles that should get the same value, e.g. ["padding-top", "padding-bottom"]. Defaults to only styleName
  * @return {JSX.Element} The dropdown with a reset button
  */
-function WPTSelector({ label, styleName, responsiveHelperFunctions, options }) {
+function WPTSelector({ label, styleName, responsiveHelperFunctions, options, linkedStyleNames = [styleName] }) {
     const { getResponsiveStyle, setResponsiveStyle, resetResponsiveStyle } = responsiveHelperFunctions;
 
     //Ensure field is an array and give it a default option fore reseting
@@ -173,7 +226,7 @@ function WPTSelector({ label, styleName, responsiveHelperFunctions, options }) {
                 label={ label }
                 value={ getResponsiveStyle(styleName) }
                 onChange={(newValue) => {
-                    setResponsiveStyle(styleName, newValue);
+                    setResponsiveStyle(linkedStyleNames, newValue);
                 }}
                 options={ selectOptions }
             />
@@ -187,7 +240,7 @@ function WPTSelector({ label, styleName, responsiveHelperFunctions, options }) {
                 title={"Reset Current value"}
                 iconSize={11}
                 disabled={ getResponsiveStyle(styleName) === "" }
-                onClick={() => resetResponsiveStyle(styleName)}
+                onClick={() => resetResponsiveStyle(linkedStyleNames)}
             />
         </div>
     );
@@ -213,11 +266,12 @@ export { WPTSelector };
  * @param {string}  props.label                     - The label shown above the fields, for tooltip use helper function labelWithInfoBox()
  * @param {Array}   props.styleNames                - The 4 CSS properties in the order top, right, bottom, left | Top left, Top right, Bottom left, Bottom right. Use / for child styles (e.g. "p/padding-top")
  * @param {Object}  props.responsiveHelperFunctions - The object returned from useResponsiveStyles
+ * @param {Object}  props.presets                   - (Optional) Choose one of the following to make the input a preset: fontSize | spacingSizes | fontFamilies | fontWeight | palette | gradients | shadows | aspectRatios
  * @param {string}  [props.suffix="px"]             - (Optional) The unit added to plain numbers on blur, e.g. "rem" or "%"
  * @param {boolean} [props.corners=false]           - (Optional) Use corner names (Top left, Top right...) as labels, e.g. for border-radius
  * @return {JSX.Element} The 4 text fields in a 2 by 2 grid
  */
-function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = "px", corners = false }) {
+function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, presets = "", suffix = "px", corners = false }) {
     const { getResponsiveStyle, setResponsiveStyle } = responsiveHelperFunctions;
     const names = corners ? ["Top left", "Top right", "Bottom left", "Bottom right"] : ["Top", "Right", "Bottom", "Left"];
 
@@ -254,6 +308,7 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = 
                     styleName={ styleNames[i] }
                     linkedStyleNames={ linkedStyleNames }
                     responsiveHelperFunctions={ responsiveHelperFunctions }
+                    presets={ presets }
                     suffix={ suffix }
                 />
             </div>,
@@ -278,7 +333,7 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = 
 
                         <Button
                             style={{ height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                            icon={ allLocked || topBottomLocked ? <ChainIcon/> : <ChainBreakIcon/> }
+                            icon={ allLocked || topBottomLocked ? "admin-links" : "editor-unlink" }
                             label="Link top and bottom"
                             iconSize={16}
                             disabled={ allLocked }
@@ -302,7 +357,7 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = 
 
                     <Button
                         style={{ height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                        icon={ allLocked ? <ChainIcon/> : <ChainBreakIcon/> }
+                        icon={ allLocked ? "admin-links" : "editor-unlink" }
                         label="Link all values"
                         iconSize={16}
                         onClick={() => {
@@ -323,7 +378,7 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, suffix = 
 
                         <Button
                             style={{ margin: "0 auto", height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                            icon={ allLocked || rightLeftLocked ? <ChainIcon/> : <ChainBreakIcon/> }
+                            icon={ allLocked || rightLeftLocked ? "admin-links" : "editor-unlink" }
                             label="Link right and left"
                             iconSize={16}
                             disabled={ allLocked }

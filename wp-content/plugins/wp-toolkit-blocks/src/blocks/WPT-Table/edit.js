@@ -99,6 +99,19 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                     tagName="th"
                                     value={ cells?.[column]?.[0] ?? ""}
                                     onChange={(value) => updateCell(column, 0, value)}
+                                    allowedFormats={ [
+                                        "core/bold",
+                                        "core/italic",
+                                        "core/link",
+                                        "core/footnote",
+                                        "core/text-color",
+                                        "core/code",
+                                        "core/image",
+                                        "core/math",
+                                        "core/strikethrough",
+                                        "core/subscript",
+                                        "core/superscript",
+                                    ]}
                                 />
                             ))}
                         </tr>
@@ -113,6 +126,19 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                     tagName="td"
                                     value={ cells?.[column]?.[row + firstBodyRow] ?? ""}
                                     onChange={(value) => updateCell(column, row + firstBodyRow, value)}
+                                    allowedFormats={ [
+                                        "core/bold",
+                                        "core/italic",
+                                        "core/link",
+                                        "core/footnote",
+                                        "core/text-color",
+                                        "core/code",
+                                        "core/image",
+                                        "core/math",
+                                        "core/strikethrough",
+                                        "core/subscript",
+                                        "core/superscript",
+                                    ]}
                                 />
                             ))}
                         </tr>
@@ -196,6 +222,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 label={labelWithInfoBox("Text Size")}
                                 styleName="thead/th/font-size"
                                 responsiveHelperFunctions={responsiveHelperFunctions}
+                                presets={"fontSize"}
                             />
                             <WPTTextControl
                                 label={labelWithInfoBox("Text Weight")}
@@ -203,6 +230,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 responsiveHelperFunctions={responsiveHelperFunctions}
                                 suffix=""
                                 type="number"
+                                presets={"fontWeight"}
                             />
                             <WPTSelector
                                 label={labelWithInfoBox("Text Align")}
@@ -237,6 +265,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             label={labelWithInfoBox("Text Size")}
                             styleName="font-size"
                             responsiveHelperFunctions={responsiveHelperFunctions}
+                            presets={"fontSize"}
                         />
                         <WPTTextControl
                             label={labelWithInfoBox("Text Weight")}
@@ -244,6 +273,14 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             responsiveHelperFunctions={responsiveHelperFunctions}
                             suffix=""
                             type="number"
+                            presets={"fontWeight"}
+                        />
+                        <WPTTextControl
+                            label={labelWithInfoBox("Text Font")}
+                            styleName="font-family"
+                            responsiveHelperFunctions={responsiveHelperFunctions}
+                            suffix=""
+                            presets={"fontFamilies"}
                         />
                         <WPTSelector
                             label={labelWithInfoBox("Text Align")}
@@ -269,18 +306,23 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         initialOpen={false}
                     >
                         <WPTBoxControl
-                            label={labelWithInfoBox("Border Width")}
+                            label={labelWithInfoBox("Inner Border Width")}
                             styleNames={[
-                                "th,td/--b-tw",
-                                "th,td/--b-rw",
-                                "th,td/--b-bw",
-                                "th,td/--b-lw",
+                                "th,td/--i-b-tw",
+                                "th,td/--i-b-rw",
+                                "th,td/--i-b-bw",
+                                "th,td/--i-b-lw",
                             ]}
                             responsiveHelperFunctions={responsiveHelperFunctions}
                         />
-                        <WPTTextControl
+                        <WPTBoxControl
                             label={labelWithInfoBox("Outer Border Width", "The border width on the table's border", "Set to 0 to remove the border")}
-                            styleName="th,td/--o-bw"
+                            styleNames={[
+                                "th,td/--o-b-tw",
+                                "th,td/--o-b-rw",
+                                "th,td/--o-b-bw",
+                                "th,td/--o-b-lw",
+                            ]}
                             responsiveHelperFunctions={responsiveHelperFunctions}
                         />
                         <WPTSelector
@@ -332,35 +374,56 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         />
                     </PanelBody>
 
+                    <PanelBody
+                        className="__settings-panel"
+                        title="Sizes"
+                        initialOpen={false}
+                    >
+                        <WPTTextControl
+                            label={labelWithInfoBox("Table Width")}
+                            styleName="width"
+                            responsiveHelperFunctions={responsiveHelperFunctions}
+                            suffix="%"
+                        />
+                        <WPTTextControl
+                            label={labelWithInfoBox("Table Height")}
+                            styleName="height"
+                            responsiveHelperFunctions={responsiveHelperFunctions}
+                        />
+                        <div style={{ display: "grid", gridTemplateColumns: "5fr 4fr", gap: "1rem" }}>
+                            <WPTTextControl
+                                label={labelWithInfoBox("Cell Min-width")}
+                                styleName="th,td/min-width"
+                                responsiveHelperFunctions={responsiveHelperFunctions}
+                            />
+                            <WPTTextControl
+                                label={labelWithInfoBox("Cell Width")}
+                                styleName="th,td/width"
+                                responsiveHelperFunctions={responsiveHelperFunctions}
+                            />
+                        </div>
+
+                        <PanelBody
+                            className="__settings-panel"
+                            title="Indeviduel Column Width"
+                            initialOpen={false}
+                        >
+                            {Array.from({ length: columns }, (_, column) => (
+                                <WPTTextControl
+                                    key={ column }
+                                    label={ `Column ${column + 1}` }
+                                    styleName={ `th:nth-child(${column + 1}),td:nth-child(${column + 1})/width` }
+                                    responsiveHelperFunctions={ responsiveHelperFunctions }
+                                />
+                            ))}
+                        </PanelBody>
+                    </PanelBody>
+
                     <WPTColor
                         label={labelWithInfoBox("Background Color")}
                         styleName="background-color"
                         responsiveHelperFunctions={responsiveHelperFunctions}
                     />
-
-                    <WPTTextControl
-                        label={labelWithInfoBox("Table Width")}
-                        styleName="width"
-                        responsiveHelperFunctions={responsiveHelperFunctions}
-                        suffix="%"
-                    />
-                    <WPTTextControl
-                        label={labelWithInfoBox("Table Height")}
-                        styleName="height"
-                        responsiveHelperFunctions={responsiveHelperFunctions}
-                    />
-                    <div style={{ display: "grid", gridTemplateColumns: "5fr 4fr", gap: "1rem" }}>
-                        <WPTTextControl
-                            label={labelWithInfoBox("Cell Min-width")}
-                            styleName="th,td/min-width"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Cell Width")}
-                            styleName="th,td/width"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
-                    </div>
 
                     <WPTBoxControl
                         label={labelWithInfoBox("Padding")}
@@ -371,6 +434,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             "padding-left",
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
+                        presets={"spacingSizes"}
                     />
                     <WPTBoxControl
                         label={labelWithInfoBox("Margin")}
@@ -381,6 +445,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             "margin-left",
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
+                        presets={"spacingSizes"}
                     />
                     <WPTBoxControl
                         label={labelWithInfoBox("Cell Padding", "Space to every border inside each cell")}
@@ -391,6 +456,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             "th,td/padding-left",
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
+                        presets={"spacingSizes"}
                     />
 
                 </PanelBody>

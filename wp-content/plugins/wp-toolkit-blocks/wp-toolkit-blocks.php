@@ -159,11 +159,13 @@ function wpt_render_settings() {
                 $database_version_string = $wpdb->get_var("SELECT VERSION()");
                 $php_version_string = phpversion();
                 $wp_version = wp_get_wp_version();
+                $os_version = php_uname();
             ?>
 
             <p><strong>WordPress version:</strong> <?= $wp_version ?></p>
             <p><strong>PHP version:</strong> <?= $php_version_string; ?></p>
             <p><strong>Database version:</strong> <?= $database_version_string; ?></p>
+            <p><strong>OS version:</strong> <?= $os_version; ?></p>
         </div>
     </div>
     <?php
