@@ -1,0 +1,91 @@
+
+name: Deploy WordPress
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Get repository files
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      # Build theme
+      - name: Build WordPress theme
+        working-directory: wp-content/themes/wp-toolkit-theme
+        run: |
+          npm ci
+          npm run build
+
+      # Build plugin
+      - name: Build WordPress plugin
+        working-directory: wp-content/plugins/wp-toolkit-blocks
+        run: |
+          npm ci
+          npm run build
+
+      # Install lftp
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+
+      # Setup known hosts (verifies we connect to the real server)
+      - name: Setup known hosts
+        run: |
+          mkdir -p ~/.ssh
+
+          # Add verified server host keys
+          cp .github/ssh/known_hosts ~/.ssh/known_hosts
+
+          # Set permissions
+          chmod 644 ~/.ssh/known_hosts
+
+      # Deploy theme and plugin
+      - name: Deploy WordPress
+        env:
+          HOST: ${{ secrets.HETZNER_HOST }}
+          USER: ${{ secrets.HETZNER_USER }}
+          # lftp reads the password from this variable (--env-password)
+          LFTP_PASSWORD: ${{ secrets.HETZNER_PASSWORD }}
+        run: |
+          lftp <<EOF
+          set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          set cmd:fail-exit yes
+
+          open --env-password -u $USER sftp://$HOST
+
+          # Theme: synchronize generated directories
+          # Only css and js are built here, so the fonts folder on the server is left alone
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/css themes/wp-toolkit-theme/assets/css
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/js themes/wp-toolkit-theme/assets/js
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/templates themes/wp-toolkit-theme/templates
+
+          # Theme: upload individual files
+          put -O themes/wp-toolkit-theme wp-content/themes/wp-toolkit-theme/functions.php
+          put -O themes/wp-toolkit-theme wp-content/themes/wp-toolkit-theme/screenshot.png
+          put -O themes/wp-toolkit-theme wp-content/themes/wp-toolkit-theme/style.css
+          put -O themes/wp-toolkit-theme wp-content/themes/wp-toolkit-theme/theme.json
+
+          # Plugin: synchronize build directory
+          mirror --reverse --delete --verbose wp-content/plugins/wp-toolkit-blocks/build plugins/wp-toolkit-blocks/build
+
+          # Plugin: upload main PHP file
+          put -O plugins/wp-toolkit-blocks wp-content/plugins/wp-toolkit-blocks/wp-toolkit-blocks.php
+
+          bye
+          EOF
