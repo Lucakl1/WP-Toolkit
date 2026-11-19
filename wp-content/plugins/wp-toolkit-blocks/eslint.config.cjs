@@ -8,7 +8,7 @@ const browserTypes = Object.keys(globals.browser).filter((name) => /^[A-Z]/.test
 module.exports = [
     // WordPress base: React, React hooks, accessibility, JSDoc, imports, i18n.
     ...wordpressConfig,
-    { ignores: ["build/**", "node_modules/**"] },
+    { ignores: ["assets/**", "node_modules/**"] },
 
     {
         rules: {
