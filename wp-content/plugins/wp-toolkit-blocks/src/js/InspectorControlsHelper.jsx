@@ -59,7 +59,22 @@ function cleanValue(value, defaultValue = "") {
 
     return str.replace(/^0+(?=\d)/, "");
 }
+
 export { cleanValue };
+
+/**
+ * Adds a unit to plain numbers, so "16" becomes "16px".
+ * Values that already have a unit (e.g. "2rem", "auto") or are empty are returned unchanged.
+ *
+ * @param {string} value         - The value to format, e.g. "16"
+ * @param {string} [suffix="px"] - (Optional) The unit to add, e.g. "rem" or "%"
+ * @return {string} The value with the unit added, e.g. "16px"
+ */
+function format(value, suffix = "px") {
+    return value !== "" && !isNaN(value) ? `${value}${suffix}` : value;
+}
+
+export { format };
 
 /**
  * Turn a preset slug into the same format WordPress uses for CSS variables (h1 -> h-1)

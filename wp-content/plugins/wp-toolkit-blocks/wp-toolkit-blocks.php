@@ -55,7 +55,7 @@ function wpt_inline_block_css(string $css = ""): string {
     static $collectedClass = [];
     $css = trim(wp_strip_all_tags($css));
 
-    if ($css === "") {
+    if (empty($css)) {
         return "";
     }
 

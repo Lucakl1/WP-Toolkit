@@ -1,17 +1,7 @@
 import { TextControl, Button, ColorPalette as ColorPicker, SelectControl } from "@wordpress/components";
 import { ColorPalette } from "@wordpress/block-editor";
 import { useRef, useState } from "@wordpress/element";
-import { cleanValue, colors, useThemeStyle } from "../InspectorControlsHelper";
-
-/**
- * Adds a unit to plain numbers, so "16" becomes "16px".
- * Values that already have a unit (e.g. "2rem", "auto") or are empty are returned unchanged.
- *
- * @param {string} value         - The value to format, e.g. "16"
- * @param {string} [suffix="px"] - (Optional) The unit to add, e.g. "rem" or "%"
- * @return {string} The value with the unit added, e.g. "16px"
- */
-const format = (value, suffix = "px") => (value !== "" && !isNaN(value) ? `${value}${suffix}` : value);
+import { cleanValue, colors, useThemeStyle, format } from "../InspectorControlsHelper";
 
 /**
  * Text input for a responsive style, with a reset button.

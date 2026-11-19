@@ -24,16 +24,24 @@ jobs:
         with:
           node-version: 22
 
-      # Build theme
-      - name: Build WordPress theme
-        working-directory: wp-content/themes/wp-toolkit-theme
+      # Test before build (stops the deploy if any test fails)
+      - name: Test JS helpers
+        working-directory: wp-content/plugins/wp-toolkit-blocks
         run: |
           npm ci
-          npm run build
+          npm run test
 
       # Build plugin
       - name: Build WordPress plugin
         working-directory: wp-content/plugins/wp-toolkit-blocks
+        run: |
+          # npm ci is not needed again, the packages were already installed in the test step
+          #npm ci
+          npm run build
+
+      # Build theme
+      - name: Build WordPress theme
+        working-directory: wp-content/themes/wp-toolkit-theme
         run: |
           npm ci
           npm run build
