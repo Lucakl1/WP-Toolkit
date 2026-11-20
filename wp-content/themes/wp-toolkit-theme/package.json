@@ -13,9 +13,9 @@
   },
   "devDependencies": {
     "@wordpress/eslint-plugin": "^28.2.0",
+    "globals": "^17.14.0",
     "esbuild": "^0.28.2",
     "esbuild-sass-plugin": "^3.7.0",
-    "globals": "^17.14.0",
     "sass": "^1.108.0"
   }
 }

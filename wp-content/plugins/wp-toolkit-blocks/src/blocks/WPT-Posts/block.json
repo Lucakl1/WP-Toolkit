@@ -1,0 +1,116 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpt/posts",
+	"version": "0.1.0",
+	"title": "WPT Posts",
+	"category": "wpt",
+	"icon": "admin-post",
+	"description": "A responsive moduel to get posts, it has both a search and a pagination function",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "wpt-posts",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"generatedCSS": {
+			"type": "string",
+			"default": ""
+		},
+		"breakPoints": {
+			"type": "object",
+			"default": {
+				"tablet": 980,
+				"mobile": 768
+			}
+		},
+		"responsiveStyles": {
+			"type": "object",
+			"default": {
+				"desktop": {}
+			}
+		},
+		"postStructure": {
+			"type": "object",
+			"default": {
+				"image": {
+					"nameInEditor": "Image",
+					"icon": "format-image",
+					"position": 1,
+					"visible": true,
+					"link": true
+				},
+				"header": {
+					"nameInEditor": "Header",
+					"icon": "heading",
+					"position": 2,
+					"visible": true,
+					"link": true
+				},
+				"author": {
+					"nameInEditor": "Author",
+					"icon": "admin-users",
+					"position": 3,
+					"visible": false,
+					"link": false
+				},
+				"date": {
+					"nameInEditor": "Date",
+					"icon": "calendar-alt",
+					"position": 4,
+					"visible": false,
+					"link": false
+				},
+				"tagCategory": {
+					"nameInEditor": "Tag / Category",
+					"icon": "tag",
+					"position": 5,
+					"visible": false,
+					"link": false
+				},
+				"excerpt": {
+					"nameInEditor": "Excerpt",
+					"icon": "editor-justify",
+					"position": 6,
+					"visible": true,
+					"link": false
+				},
+				"button": {
+					"nameInEditor": "Button",
+					"icon": "button",
+					"position": 7,
+					"visible": true,
+					"link": true
+				}
+			}
+		},
+		"behaviors": {
+			"type": "object",
+			"default": {
+				"totalPosts": 3,
+				"featuredPost": false,
+				"featuredOnlyOnPageOne": false,
+				"categories": [],
+				"fillPostOption": "onlycategory(or)",
+				"pagination": false,
+				"paginationPlace": "bottom",
+				"paginationScroll": true,
+				"excerptMode": "preferExcept",
+				"excerptLength": 30,
+				"authorMode": "noAuthor",
+				"datePattern": "NoDate",
+				"dateMode": "edited",
+				"buttonText": "Læs mere",
+				"categoriesAmount": 2,
+				"categoriesShowUncategorized": false,
+				"heading": "h3",
+				"search": "noSearch"
+			}
+		}
+	}
+}

@@ -202,7 +202,7 @@ function ResponsiveStyleSettings({ breakPoints, setAttributes, currentBreakpoint
 
             <PanelBody
                 className="__settings-panel"
-                title={ "Resposive Settings" }
+                title={"Resposive Settings"}
                 initialOpen={false}
             >
                 <div style={{

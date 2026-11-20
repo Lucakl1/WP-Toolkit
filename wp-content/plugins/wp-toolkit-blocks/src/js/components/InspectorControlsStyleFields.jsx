@@ -46,20 +46,20 @@ function WPTTextControl({ label, styleName, responsiveHelperFunctions, presets =
     if (themeValues.length > 0 && !showCustomField) {
         field = (
             <WPTSelector
-                label={ label }
-                styleName={ styleName }
-                linkedStyleNames={ linkedStyleNames }
-                responsiveHelperFunctions={ responsiveHelperFunctions }
-                options={ themeValues }
+                label={label}
+                styleName={styleName}
+                linkedStyleNames={linkedStyleNames}
+                responsiveHelperFunctions={responsiveHelperFunctions}
+                options={themeValues}
             />
         );
     } else {
         field = (
             <TextControl
-                label={ label }
-                type={ type }
-                value={ getResponsiveStyle(styleName) }
-                placeholder={ getResponsiveStyle(styleName, true) }
+                label={label}
+                type={type}
+                value={getResponsiveStyle(styleName)}
+                placeholder={getResponsiveStyle(styleName, true)}
                 onChange={(newValue) => {
                     hasChanged.current = true;
                     setResponsiveStyle(linkedStyleNames, newValue);
@@ -91,9 +91,9 @@ function WPTTextControl({ label, styleName, responsiveHelperFunctions, presets =
                     style={{
                         position: "absolute", top: "0", right: "16px", height: "fit-content", minWidth: "fit-content", padding: "0",
                     }}
-                    icon={ showCustomField ? "list-view" : "admin-customizer" }
-                    label={ showCustomField ? "Use a preset" : "Custom value" }
-                    title={ showCustomField ? "Go back to the theme presets" : "Go to a custom value" }
+                    icon={showCustomField ? "list-view" : "admin-customizer"}
+                    label={showCustomField ? "Use a preset" : "Custom value"}
+                    title={showCustomField ? "Go back to the theme presets" : "Go to a custom value"}
                     iconSize={11}
                     onClick={() => {
                         if (showCustomField) {
@@ -114,7 +114,7 @@ function WPTTextControl({ label, styleName, responsiveHelperFunctions, presets =
                 label="Reset"
                 title="Reset Current value to closest set value"
                 iconSize={11}
-                disabled={ !hasOwnResponsiveStyle(styleName) }
+                disabled={!hasOwnResponsiveStyle(styleName)}
                 onClick={() => resetResponsiveStyle(linkedStyleNames)}
             />
         </div>
@@ -145,7 +145,7 @@ function WPTColor({ label, styleName, responsiveHelperFunctions }) {
             <p>{label}</p>
             <ColorPicker
                 style={{ marginBottom: "16px" }}
-                value={ getResponsiveStyle(styleName) }
+                value={getResponsiveStyle(styleName)}
                 onChange={(newValue) => {
                     setResponsiveStyle(styleName, newValue);
                 }}
@@ -153,7 +153,7 @@ function WPTColor({ label, styleName, responsiveHelperFunctions }) {
                 clearable={false}
             />
             <ColorPalette
-                value={ getResponsiveStyle(styleName) }
+                value={getResponsiveStyle(styleName)}
                 onChange={(newValue) => {
                     setResponsiveStyle(styleName, newValue);
                 }}
@@ -168,7 +168,7 @@ function WPTColor({ label, styleName, responsiveHelperFunctions }) {
                 label={"Reset"}
                 title={"Reset Current value"}
                 iconSize={11}
-                disabled={ getResponsiveStyle(styleName) === "" }
+                disabled={getResponsiveStyle(styleName) === ""}
                 onClick={() => resetResponsiveStyle(styleName)}
             />
         </div>
@@ -213,12 +213,12 @@ function WPTSelector({ label, styleName, responsiveHelperFunctions, options, lin
     return (
         <div style={{ position: "relative" }}>
             <SelectControl
-                label={ label }
-                value={ getResponsiveStyle(styleName) }
+                label={label}
+                value={getResponsiveStyle(styleName)}
                 onChange={(newValue) => {
                     setResponsiveStyle(linkedStyleNames, newValue);
                 }}
-                options={ selectOptions }
+                options={selectOptions}
             />
 
             <Button
@@ -229,7 +229,7 @@ function WPTSelector({ label, styleName, responsiveHelperFunctions, options, lin
                 label={"Reset"}
                 title={"Reset Current value"}
                 iconSize={11}
-                disabled={ getResponsiveStyle(styleName) === "" }
+                disabled={getResponsiveStyle(styleName) === ""}
                 onClick={() => resetResponsiveStyle(linkedStyleNames)}
             />
         </div>
@@ -292,14 +292,14 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, presets =
         }
 
         textFields.push(
-            <div key={ styleNames[i] } style={{ marginBottom: i < 2 ? "-16px" : "0" }}>
+            <div key={styleNames[i]} style={{ marginBottom: i < 2 ? "-16px" : "0" }}>
                 <WPTTextControl
-                    label={ names[i] }
-                    styleName={ styleNames[i] }
-                    linkedStyleNames={ linkedStyleNames }
-                    responsiveHelperFunctions={ responsiveHelperFunctions }
-                    presets={ presets }
-                    suffix={ suffix }
+                    label={names[i]}
+                    styleName={styleNames[i]}
+                    linkedStyleNames={linkedStyleNames}
+                    responsiveHelperFunctions={responsiveHelperFunctions}
+                    presets={presets}
+                    suffix={suffix}
                 />
             </div>,
         );
@@ -323,10 +323,10 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, presets =
 
                         <Button
                             style={{ height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                            icon={ allLocked || topBottomLocked ? "admin-links" : "editor-unlink" }
+                            icon={allLocked || topBottomLocked ? "admin-links" : "editor-unlink"}
                             label="Link top and bottom"
                             iconSize={16}
-                            disabled={ allLocked }
+                            disabled={allLocked}
                             onClick={() => {
                                 // When locking, copy the top value to the bottom
                                 if (!topBottomLocked && top !== "") {
@@ -347,7 +347,7 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, presets =
 
                     <Button
                         style={{ height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                        icon={ allLocked ? "admin-links" : "editor-unlink" }
+                        icon={allLocked ? "admin-links" : "editor-unlink"}
                         label="Link all values"
                         iconSize={16}
                         onClick={() => {
@@ -368,10 +368,10 @@ function WPTBoxControl({ label, styleNames, responsiveHelperFunctions, presets =
 
                         <Button
                             style={{ margin: "0 auto", height: "fit-content", minWidth: "fit-content", padding: "0" }}
-                            icon={ allLocked || rightLeftLocked ? "admin-links" : "editor-unlink" }
+                            icon={allLocked || rightLeftLocked ? "admin-links" : "editor-unlink"}
                             label="Link right and left"
                             iconSize={16}
-                            disabled={ allLocked }
+                            disabled={allLocked}
                             onClick={() => {
                                 // When locking, copy the right value to the left
                                 if (!rightLeftLocked && right !== "") {

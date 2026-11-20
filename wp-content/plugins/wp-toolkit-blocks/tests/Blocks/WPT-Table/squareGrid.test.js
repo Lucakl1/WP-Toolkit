@@ -19,7 +19,7 @@ vi.mock("@wordpress/element", () => ({
  * @param {Function} setAttributes - (Optional) A fake setAttributes
  * @return {Object} The grid element, its style and its squares
  */
-function buildGrid(rows, columns, addAllSquears, setAttributes = vi.fn()) {
+function BuildGrid(rows, columns, addAllSquears, setAttributes = vi.fn()) {
     const { squaresButtons } = useSquaresButtons({ rows, columns }, setAttributes);
     const grid = squaresButtons(addAllSquears);
     return { style: grid.props.style, squares: grid.props.children };
@@ -27,14 +27,14 @@ function buildGrid(rows, columns, addAllSquears, setAttributes = vi.fn()) {
 
 describe("squaresButtons", () => {
     test("shows the full 10 x 10 grid in the settings", () => {
-        const { style, squares } = buildGrid(2, 3, true);
+        const { style, squares } = BuildGrid(2, 3, true);
 
         expect(squares.length).toBe(100);
         expect(style.gridTemplateColumns).toBe("repeat(10, 1fr)");
     });
 
     test("the small grid shows at least 5 rows and 5 columns", () => {
-        const { style, squares } = buildGrid(2, 3, false);
+        const { style, squares } = BuildGrid(2, 3, false);
 
         // 5 x 5 squares, each 20px wide
         expect(squares.length).toBe(25);
@@ -42,7 +42,7 @@ describe("squaresButtons", () => {
     });
 
     test("the small grid grows one bigger than the table", () => {
-        const { style, squares } = buildGrid(6, 7, false);
+        const { style, squares } = BuildGrid(6, 7, false);
 
         // 7 rows x 8 columns
         expect(squares.length).toBe(56);
@@ -50,20 +50,20 @@ describe("squaresButtons", () => {
     });
 
     test("the small grid never gets bigger than 10 x 10", () => {
-        const { squares } = buildGrid(20, 20, false);
+        const { squares } = BuildGrid(20, 20, false);
 
         expect(squares.length).toBe(100);
     });
 
     test("the big grid never gets bigger than 10 x 10", () => {
-        const { squares } = buildGrid(20, 20, true);
+        const { squares } = BuildGrid(20, 20, true);
 
         expect(squares.length).toBe(100);
     });
 
     test("clicking a square sets the table size", () => {
         const setAttributes = vi.fn();
-        const { squares } = buildGrid(2, 2, true, setAttributes);
+        const { squares } = BuildGrid(2, 2, true, setAttributes);
 
         // Expecting all squares to be there
         expect(squares.length).toBe(100);

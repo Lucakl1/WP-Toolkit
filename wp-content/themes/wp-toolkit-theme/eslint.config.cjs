@@ -30,6 +30,7 @@ module.exports = [
             "space-in-parens": ["error", "never"],                          // Spaces inside (): fn(a) vs fn( a ). Options: ["never", "always"]
             "object-curly-spacing": ["error", "always"],                    // Spaces inside {}: { a } vs {a}. Options: ["always", "never"]
             "array-bracket-spacing": ["error", "never"],                    // Spaces inside []: [a] vs [ a ]. Options: ["never", "always"]
+            "computed-property-spacing": ["error", "never"],                // Spaces inside [] when reading a value: obj[key] vs obj[ key ]. Options: ["never", "always"]
             "comma-spacing": "error",                                       // Space after commas: a, b - not a ,b
             "key-spacing": "error",                                         // Space after colons in objects: { a: 1 }
             "comma-dangle": ["error", "always-multiline"],                  // Trailing comma after the last item. Options: ["never", "always", "always-multiline", "only-multiline"]
@@ -77,6 +78,7 @@ module.exports = [
             "react-hooks/rules-of-hooks": "error",                          // Hooks only at top level, not inside if/loops. Don't turn off
             "react-hooks/exhaustive-deps": "off",                          // useEffect/useMemo dependency arrays must be complete. Options: { additionalHooks: "^(useMyHook)$" }
             "react/jsx-key": "error",                                       // key prop on elements inside .map()
+            "react/jsx-curly-spacing": ["error", { when: "never" }],        // No spaces inside JSX attribute braces: style={{ ... }}, not style={ { ... } }. Options: { when: "never"|"always", children: true|false }
 
             // ===================== IMPORTS =====================
             "import/no-unresolved": ["error", { ignore: ["^@wordpress/"] }], // Imported file/package must exist. @wordpress/* is provided by WordPress, so ignored. Options: { ignore: ["regex"] }

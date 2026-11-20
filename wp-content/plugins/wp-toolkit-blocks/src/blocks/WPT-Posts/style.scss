@@ -1,0 +1,27 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+
+.wp-block-wpt-posts {
+    .posts {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .wpt-post-img {
+        display: block;
+        width: 100%;
+
+        img {
+            max-width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+        }
+    }
+}
