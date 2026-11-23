@@ -5,10 +5,7 @@ import { useBlockProps, InspectorControls } from "@wordpress/block-editor";
 import { PanelBody } from "@wordpress/components";
 import { useState, useEffect } from "@wordpress/element";
 import metadata from "./block.json";
-import { labelWithInfoBox } from "../../js/InspectorControlsHelper";
 import { ResponsiveStyleSettings, useResponsiveStyles } from "../../js/InspectorControlsResponsiveHelpers";
-import { WPTTextControl, WPTColor, WPTSelector, WPTBoxControl } from "../../js/components/InspectorControlsStyleFields";
-import { WPTMedia } from "../../js/components/InspectorControlsFields";
 import { generateCSS } from "../../js/styleGenerator";
 import { useDragHandle } from "./helpers/dragHandle";
 import { Behaviors } from "./helpers/behaviors";
@@ -39,7 +36,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const editorCSS = `body [data-block="${ clientId }"].wp-block{${ css }}`;
 
     //Importing helper functions fore responsive styles
-    const responsiveHelperFunctions = useResponsiveStyles(attributes, setAttributes, currentBreakpoint, responsiveness);
+    //const responsiveHelperFunctions = useResponsiveStyles(attributes, setAttributes, currentBreakpoint, responsiveness);
     //Get individuel functions here
     //const { getResponsiveStyle, setResponsiveStyle, hasOwnResponsiveStyle, resetResponsiveStyle } = responsiveHelperFunctions;
 
@@ -70,6 +67,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     initialOpen={false}
                 >
                     { useDragHandle(attributes, setAttributes) }
+
                 </PanelBody>
 
                 <PanelBody

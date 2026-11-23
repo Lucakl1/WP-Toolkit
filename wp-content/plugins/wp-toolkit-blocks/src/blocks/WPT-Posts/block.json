@@ -66,8 +66,8 @@
 					"visible": false,
 					"link": false
 				},
-				"tagCategory": {
-					"nameInEditor": "Tag / Category",
+				"category": {
+					"nameInEditor": "Category",
 					"icon": "tag",
 					"position": 5,
 					"visible": false,
@@ -85,7 +85,7 @@
 					"icon": "button",
 					"position": 7,
 					"visible": true,
-					"link": true
+					"link": "allways"
 				}
 			}
 		},
@@ -93,23 +93,34 @@
 			"type": "object",
 			"default": {
 				"totalPosts": 3,
-				"featuredPost": false,
-				"featuredOnlyOnPageOne": false,
-				"categories": [],
-				"fillPostOption": "onlycategory(or)",
-				"pagination": false,
-				"paginationPlace": "bottom",
-				"paginationScroll": true,
-				"excerptMode": "preferExcept",
-				"excerptLength": 30,
-				"authorMode": "noAuthor",
-				"datePattern": "NoDate",
-				"dateMode": "edited",
-				"buttonText": "Læs mere",
-				"categoriesAmount": 2,
-				"categoriesShowUncategorized": false,
+				"paginationMode": "noPagination",
+				"searchMode": "noSearchBar",
+				"postType": ["post"],
+				"relevantToCurrentPage": false,
+				
+				"paginationScroll": false,
+				"paginationNextText": "Next",
+				"paginationPrevText": "Prev",
+				
 				"heading": "h3",
-				"search": "noSearch"
+
+				"datePattern": "d M. Y",
+				"dateMode": "edited",
+				"datePrefixCreated": "Created at ",
+				"datePrefixEdited": "Edited at ",
+
+				"categoriesAmount": 2,
+				"categories": [],
+				"categoriesShowUncategorized": false,
+				"fillPostOption": "onlycategory(or)",
+
+				"excerptMode": "preferExcerpt",
+				"excerptLength": 30,
+
+				"buttonText": "Read more",
+				
+				"featuredPost": false,
+				"featuredOnlyOnPageOne": false
 			}
 		}
 	}

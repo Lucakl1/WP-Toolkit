@@ -87,21 +87,23 @@ function useDragHandle(attributes, setAttributes) {
                     {structure.nameInEditor}
                 </span>
 
-                <Button
-                    style={{
-                        height: "fit-content",
-                        minWidth: "fit-content",
-                        padding: "0",
-                    }}
-                    icon={structure.link ? "admin-links" : "editor-unlink"}
-                    label="Link to post"
-                    iconSize={16}
-                    onClick={() => {
-                        const newLink = structuredClone(postStructure);
-                        newLink[key].link = ! postStructure[key].link;
-                        setAttributes({ postStructure: newLink });
-                    }}
-                />
+                {structure.link !== "allways" && (
+                    <Button
+                        style={{
+                            height: "fit-content",
+                            minWidth: "fit-content",
+                            padding: "0",
+                        }}
+                        icon={structure.link ? "admin-links" : "editor-unlink"}
+                        label="Link to post"
+                        iconSize={16}
+                        onClick={() => {
+                            const newLink = structuredClone(postStructure);
+                            newLink[key].link = ! postStructure[key].link;
+                            setAttributes({ postStructure: newLink });
+                        }}
+                    />
+                )}
 
                 <Button
                     style={{
