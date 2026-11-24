@@ -1,8 +1,8 @@
 @use "../abstracts/mixins" as *;
 
 header {
-  max-width: calc(var(--cphd-theme--global--size) + (var(--cphd-theme--global--padding-side) * 2));
+  max-width: calc(var(--wpt-theme--global--size) + (var(--wpt-theme--global--padding-side) * 2));
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--cphd-theme--global--padding-side);
+  padding: 0 var(--wpt-theme--global--padding-side);
 }

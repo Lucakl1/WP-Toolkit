@@ -1,0 +1,184 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpt/posts",
+	"version": "0.1.0",
+	"title": "WPT Posts",
+	"category": "wpt",
+	"icon": "admin-post",
+	"description": "A responsive moduel to get posts, it has both a search and a pagination function",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "wpt-posts",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"generatedCSS": {
+			"type": "string",
+			"default": ""
+		},
+		"breakPoints": {
+			"type": "object",
+			"default": {
+				"tablet": 980,
+				"mobile": 768
+			}
+		},
+		"responsiveStyles": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"--columns": 3,
+					".posts": {
+						"gap": "1rem",
+						"img": {
+							"height": "200px"
+						}
+					},
+					".post_author::after": {
+						"content": "' | '"
+					},
+					".post_date::after": {
+						"content": "' | '"
+					},
+					".wpt-pagination": {
+						"padding-top": "1rem",
+						"ul": {
+							"justify-content": "center",
+							"gap": "1rem"
+						},
+						"a": {
+							"text-decoration": "none",
+							"padding-top": "0.5rem",
+							"padding-right": "0.5rem",
+							"padding-bottom": "0.5rem",
+							"padding-left": "0.5rem"
+						}
+					},
+					".wpt-search": {
+						"padding-top": "0.8rem",
+						"padding-bottom": "0.8rem",
+						"justify-content": "center",
+						"gap": "1rem",
+						".submit-button": {
+							"width": "14px"
+						},
+						"input": {
+							"padding-top": "0.5rem",
+							"padding-bottom": "0.5rem",
+							"padding-right": "1rem",
+							"padding-left": "1rem",
+							"border-top-width": "1px",
+							"border-right-width": "1px",
+							"border-bottom-width": "1px",
+							"border-left-width": "1px",
+							"border-style": "Solid",
+							"border-color": "#000"
+						}
+					}
+				},
+				"tablet": {
+					"--columns": 2
+				},
+				"mobile": {
+					"--columns": 1
+				}
+			}
+		},
+		"postStructure": {
+			"type": "object",
+			"default": {
+				"image": {
+					"nameInEditor": "Image",
+					"icon": "format-image",
+					"position": 1,
+					"visible": true,
+					"link": true
+				},
+				"header": {
+					"nameInEditor": "Header",
+					"icon": "heading",
+					"position": 2,
+					"visible": true,
+					"link": false
+				},
+				"author": {
+					"nameInEditor": "Author",
+					"icon": "admin-users",
+					"position": 3,
+					"visible": false,
+					"link": false
+				},
+				"date": {
+					"nameInEditor": "Date",
+					"icon": "calendar-alt",
+					"position": 4,
+					"visible": false,
+					"link": false
+				},
+				"category": {
+					"nameInEditor": "Category",
+					"icon": "tag",
+					"position": 5,
+					"visible": false,
+					"link": false
+				},
+				"excerpt": {
+					"nameInEditor": "Excerpt",
+					"icon": "editor-justify",
+					"position": 6,
+					"visible": true,
+					"link": false
+				},
+				"button": {
+					"nameInEditor": "Button",
+					"icon": "button",
+					"position": 7,
+					"visible": true,
+					"link": "allways"
+				}
+			}
+		},
+		"behaviors": {
+			"type": "object",
+			"default": {
+				"totalPosts": 3,
+				"paginationMode": "noPagination",
+				"searchMode": "noSearchBar",
+				"postType": ["post"],
+				"relevantToCurrentPage": false,
+				"orderBy": "date",
+				"order": "DESC",
+				
+				"paginationScroll": false,
+				"paginationNextText": "Next",
+				"paginationPrevText": "Prev",
+				
+				"heading": "h3",
+
+				"datePattern": "d M. Y",
+				"dateMode": "edited",
+				"datePrefixCreated": "Created at ",
+				"datePrefixEdited": "Edited at ",
+
+				"categoriesAmount": 2,
+				"categories": [],
+				"categoriesShowUncategorized": false,
+				"fillPostOption": "onlycategory(or)",
+
+				"excerptMode": "preferExcerpt",
+				"excerptLength": 30,
+
+				"buttonText": "Read more",
+				
+				"featuredPost": false,
+				"featuredOnlyOnPageOne": false
+			}
+		}
+	}
+}

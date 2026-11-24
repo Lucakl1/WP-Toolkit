@@ -19,6 +19,7 @@
     ],
     //VSCode eslint extension
     "eslint.workingDirectories": [
-        "./wp-content/plugins/wp-toolkit-blocks"
+        "./wp-content/plugins/wp-toolkit-blocks",
+        "./wp-content/themes/wp-toolkit-theme"
     ]
 }

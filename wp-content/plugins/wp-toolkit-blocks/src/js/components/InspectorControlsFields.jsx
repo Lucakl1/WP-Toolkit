@@ -63,16 +63,16 @@ function WPTMedia({ label, blockPlacement, attributes, setAttributes, allowedTyp
             <p>{ label }</p>
             <MediaUploadCheck>
                 <MediaUpload
-                    onSelect={(newMedia) => saveMediaId(newMedia.id) }
-                    featuredImageFlow={ true }
-                    allowedTypes={ ALLOWED_MEDIA_TYPES }
+                    onSelect={(newMedia) => saveMediaId(newMedia.id)}
+                    featuredImageFlow={true}
+                    allowedTypes={ALLOWED_MEDIA_TYPES}
                     render={({ open }) => (
                         <>
                             {showImage && media && (
-                                <img src={ media.source_url } alt={ media.alt_text } />
+                                <img src={media.source_url} alt={media.alt_text} />
                             )}
 
-                            <Button onClick={ open }>Open Media Library</Button>
+                            <Button onClick={open}>Open Media Library</Button>
                         </>
                     )}
                 />

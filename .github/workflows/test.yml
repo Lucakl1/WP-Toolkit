@@ -1,0 +1,36 @@
+name: Run tests
+
+on:
+  push:
+    branches:
+      - dev
+
+  pull_request:
+      branches:
+        - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+        # Get repository files
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+        # Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+        # Run the unit tests (marks the commit red if any test fails)
+      - name: Test JS helpers
+        working-directory: wp-content/plugins/wp-toolkit-blocks
+        run: |
+          npm ci
+          npm run test
+

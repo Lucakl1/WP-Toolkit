@@ -2,6 +2,11 @@ import { useState, useRef } from "@wordpress/element";
 import { ToolbarGroup, ToolbarButton, Popover } from "@wordpress/components";
 import { BlockControls } from "@wordpress/block-editor";
 
+/**
+ *
+ * @param {Function} squaresButtons - The function the other helper have added
+ * @return {JSX} JSX navbar
+ */
 function useToolbar(squaresButtons) {
     // Whether the grid window in the toolbar is open
     const [gridOpen, setGridOpen] = useState(false);
@@ -25,24 +30,24 @@ function useToolbar(squaresButtons) {
         <BlockControls>
             <ToolbarGroup>
                 <ToolbarButton
-                    ref={ setGridAnchor }
+                    ref={setGridAnchor}
                     icon="grid-view"
                     label="Table size"
-                    isPressed={ gridOpen }
-                    onClick={ openGrid }
-                    onMouseEnter={ openGrid }
-                    onMouseLeave={ closeGridSoon }
+                    isPressed={gridOpen}
+                    onClick={openGrid}
+                    onMouseEnter={openGrid}
+                    onMouseLeave={closeGridSoon}
                 />
                 { gridOpen && (
                     <Popover
-                        anchor={ gridAnchor }
+                        anchor={gridAnchor}
                         placement="bottom-start"
-                        onClose={ () => setGridOpen(false) }
+                        onClose={() => setGridOpen(false)}
                     >
                         <div
                             style={{ padding: "1rem" }}
-                            onMouseEnter={ openGrid }
-                            onMouseLeave={ closeGridSoon }
+                            onMouseEnter={openGrid}
+                            onMouseLeave={closeGridSoon}
                         >
                             { squaresButtons(false) }
                         </div>

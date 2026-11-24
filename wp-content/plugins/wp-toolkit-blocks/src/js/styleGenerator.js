@@ -57,6 +57,7 @@ function shortestShorthand(values) {
     // All 4 are the same --> 1 value
     return top;
 }
+// ######################### /\ helpers to the style generator /\ ##############################
 
 /**
  * Generates css
@@ -155,7 +156,7 @@ function generateCSS(attributes, breakPoints) {
     function generator(stylesName) {
         const listOfStyles = attributes.responsiveStyles?.[stylesName];
         if (listOfStyles === undefined || listOfStyles === null || listOfStyles === "") {
-            return null;
+            return "";
         }
 
         return buildStyles(listOfStyles, "");

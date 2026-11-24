@@ -1,0 +1,55 @@
+.wp-block-wpt-posts {
+    .posts {
+        display: grid;
+        grid-template-columns: repeat(var(--columns, 3), 1fr);
+         width: 100%;
+    }
+
+    .post-img {
+        display: block;
+        width: 100%;
+    }
+
+    .post_button  {
+        display: block;
+        width: fit-content;
+    }
+
+    .wpt-search .submit-button, .wpt-search .submit-button svg {
+		display: inline-flex;
+		width: 16px;
+		aspect-ratio: 1 / 1;
+		background: transparent;
+	}
+
+    .wpt-pagination ul {
+        display: flex;
+        align-items: flex-end;
+        list-style: none;
+        flex-wrap: wrap;
+
+        li {
+            overflow: hidden;
+
+            a {
+                text-align: center;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: inherit;
+                background-color: inherit;
+                line-height: 1;
+                height: 100%;
+                width: 100%;
+            }
+        }
+    }
+
+    .wpt-search {
+        display: flex;
+        align-items: center;
+        list-style: none;
+    }
+    
+}

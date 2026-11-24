@@ -2,13 +2,6 @@
 import { useState } from "@wordpress/element";
 import { colors } from "../../../js/InspectorControlsHelper";
 
-/**
- * Gives a function that draws the clickable grid of squares used to pick the table size.
- *
- * @param {Object}   attributes    - The block attributes, uses rows and columns
- * @param {Function} setAttributes - The block's setAttributes, called when a square is clicked
- * @return {Object} { squaresButtons }
- */
 function useSquaresButtons(attributes, setAttributes){
     const [hovered, setHovered] = useState(null);
     const { rows, columns } = attributes;
@@ -67,7 +60,7 @@ function useSquaresButtons(attributes, setAttributes){
         };
 
         return (
-            <div style={ style }>
+            <div style={style}>
                 { squares }
             </div>
         );

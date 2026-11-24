@@ -3,18 +3,15 @@
 
 :root {
   //sizes
-  --cphd-theme--global--size: #{$desktopWidth};         //fore the page
-  --cphd-theme--global--content-size: #{$contentWidth}; //fore the content
+  --wpt-theme--global--size: #{$desktopWidth};         //fore the page
+  --wpt-theme--global--content-size: #{$contentWidth}; //fore the content
 
   //paddings
-  --cphd-theme--global--padding-side: #{$Padding};            //fore the page
-  --cphd-theme--glabal--padding-content: #{$paddingContent};  //fore the content
-
-  --cphd-theme--global--background-color: #{$backgroundColor};
-  --cphd-theme--global--color: #{$textColor};
+  --wpt-theme--global--padding-side: #{$Padding};            //fore the page
+  --wpt-theme--glabal--padding-content: #{$paddingContent};  //fore the content
 
   @include for-mobile {
-    --cphd-theme--global--padding-side: #{$PaddingMobile};
-    --cphd-theme--glabal--padding-content: #{$paddingContentMobile};
+    --wpt-theme--global--padding-side: #{$PaddingMobile};
+    --wpt-theme--glabal--padding-content: #{$paddingContentMobile};
   }
 }

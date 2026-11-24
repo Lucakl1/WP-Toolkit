@@ -97,9 +97,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 <RichText
                                     key={column}
                                     tagName="th"
-                                    value={ cells?.[column]?.[0] ?? ""}
+                                    value={cells?.[column]?.[0] ?? ""}
                                     onChange={(value) => updateCell(column, 0, value)}
-                                    allowedFormats={ [
+                                    allowedFormats={[
                                         "core/bold",
                                         "core/italic",
                                         "core/link",
@@ -124,9 +124,9 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 <RichText
                                     key={`${row},${column}`}
                                     tagName="td"
-                                    value={ cells?.[column]?.[row + firstBodyRow] ?? ""}
+                                    value={cells?.[column]?.[row + firstBodyRow] ?? ""}
                                     onChange={(value) => updateCell(column, row + firstBodyRow, value)}
-                                    allowedFormats={ [
+                                    allowedFormats={[
                                         "core/bold",
                                         "core/italic",
                                         "core/link",
@@ -173,7 +173,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         <TextControl
                             label={labelWithInfoBox("Columns", "Amount of columns can also be set above")}
                             type="number"
-                            value={ columns }
+                            value={columns}
                             onChange={(newValue) => {
                                 newValue = cleanValue(newValue);
                                 setAttributes({ columns: newValue });
@@ -182,7 +182,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         <TextControl
                             label={labelWithInfoBox("Rows", "Amount of rows can also be set above")}
                             type="number"
-                            value={ rows }
+                            value={rows}
                             onChange={(newValue) => {
                                 newValue = cleanValue(newValue);
                                 setAttributes({ rows: newValue });
@@ -191,16 +191,16 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                     </div>
 
                     <ToggleControl
-                        label={ labelWithInfoBox("First Row is header", "Weather or not the first row should be a header in the table", "The header will get a uniq html tag and able to style it differently")}
-                        checked={ headerRow }
+                        label={labelWithInfoBox("First Row is header", "Weather or not the first row should be a header in the table", "The header will get a uniq html tag and able to style it differently")}
+                        checked={headerRow}
                         onChange={(newValue) =>
                             setAttributes({ headerRow: newValue })
                         }
                     />
 
                     <ToggleControl
-                        label={ labelWithInfoBox("See tabel", "Gives a tempeary border on the table fore you to see")}
-                        checked={ seeTabel }
+                        label={labelWithInfoBox("See tabel", "Gives a tempeary border on the table fore you to see")}
+                        checked={seeTabel}
                         onChange={(newValue) =>
                             setSeeTabel(newValue)
                         }
@@ -410,20 +410,14 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         >
                             {Array.from({ length: columns }, (_, column) => (
                                 <WPTTextControl
-                                    key={ column }
-                                    label={ `Column ${column + 1}` }
-                                    styleName={ `th:nth-child(${column + 1}),td:nth-child(${column + 1})/width` }
-                                    responsiveHelperFunctions={ responsiveHelperFunctions }
+                                    key={column}
+                                    label={`Column ${column + 1}`}
+                                    styleName={`th:nth-child(${column + 1}),td:nth-child(${column + 1})/width`}
+                                    responsiveHelperFunctions={responsiveHelperFunctions}
                                 />
                             ))}
                         </PanelBody>
                     </PanelBody>
-
-                    <WPTColor
-                        label={labelWithInfoBox("Background Color")}
-                        styleName="background-color"
-                        responsiveHelperFunctions={responsiveHelperFunctions}
-                    />
 
                     <WPTBoxControl
                         label={labelWithInfoBox("Padding")}
@@ -457,6 +451,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
                         presets={"spacingSizes"}
+                    />
+                    <WPTColor
+                        label={labelWithInfoBox("Background Color")}
+                        styleName="background-color"
+                        responsiveHelperFunctions={responsiveHelperFunctions}
                     />
 
                 </PanelBody>

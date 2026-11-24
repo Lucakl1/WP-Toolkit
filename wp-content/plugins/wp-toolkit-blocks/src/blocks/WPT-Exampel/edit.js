@@ -46,6 +46,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <ServerSideRender
                     block={metadata.name}
                     skipBlockSupportAttributes
+                    httpMethod="POST"
                     attributes={attributes}
                 />
                 <style>{ editorCSS }</style>

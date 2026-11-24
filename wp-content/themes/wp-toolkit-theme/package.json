@@ -7,9 +7,13 @@
   "type": "module",
   "scripts": {
     "build": "node esbuild.js",
-    "dev": "node esbuild.js --dev"
+    "dev": "node esbuild.js --dev",
+    "lint:js": "eslint .",
+    "lint:js:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@wordpress/eslint-plugin": "^28.2.0",
+    "globals": "^17.14.0",
     "esbuild": "^0.28.2",
     "esbuild-sass-plugin": "^3.7.0",
     "sass": "^1.108.0"

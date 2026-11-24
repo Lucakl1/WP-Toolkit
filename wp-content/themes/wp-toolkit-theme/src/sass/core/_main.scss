@@ -17,6 +17,15 @@
 
 html, body {
   scroll-behavior: smooth;
+  
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+.wp-element-button,
+.wp-block-button__link {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 main {
@@ -25,7 +34,7 @@ main {
   .entry-content > div,
   .content-width {
     width: 100%;
-    padding-left: max(calc((100% - $contentWidth) / 2), var(--cphd-theme--glabal--padding-content));
-    padding-right: max(calc((100% - $contentWidth) / 2), var(--cphd-theme--glabal--padding-content));
+    padding-left: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--glabal--padding-content));
+    padding-right: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--glabal--padding-content));
   }
 }

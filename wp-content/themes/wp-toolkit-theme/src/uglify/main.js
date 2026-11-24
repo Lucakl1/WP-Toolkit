@@ -1,7 +1,7 @@
 /* ================================
-   cphd-themes – main JavaScript
+   wp-toolkit-themes – main JavaScript
    ================================ */
 
 document.addEventListener("DOMContentLoaded", function () {
-   
+
 });
