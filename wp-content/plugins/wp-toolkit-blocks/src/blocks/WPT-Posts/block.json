@@ -32,7 +32,62 @@
 		"responsiveStyles": {
 			"type": "object",
 			"default": {
-				"desktop": {}
+				"desktop": {
+					"--columns": 3,
+					".posts": {
+						"gap": "1rem",
+						"img": {
+							"height": "200px"
+						}
+					},
+					".post_author::after": {
+						"content": "' | '"
+					},
+					".post_date::after": {
+						"content": "' | '"
+					},
+					".wpt-pagination": {
+						"padding-top": "1rem",
+						"ul": {
+							"justify-content": "center",
+							"gap": "1rem"
+						},
+						"a": {
+							"text-decoration": "none",
+							"padding-top": "0.5rem",
+							"padding-right": "0.5rem",
+							"padding-bottom": "0.5rem",
+							"padding-left": "0.5rem"
+						}
+					},
+					".wpt-search": {
+						"padding-top": "0.8rem",
+						"padding-bottom": "0.8rem",
+						"justify-content": "center",
+						"gap": "1rem",
+						".submit-button": {
+							"width": "14px"
+						},
+						"input": {
+							"padding-top": "0.5rem",
+							"padding-bottom": "0.5rem",
+							"padding-right": "1rem",
+							"padding-left": "1rem",
+							"border-top-width": "1px",
+							"border-right-width": "1px",
+							"border-bottom-width": "1px",
+							"border-left-width": "1px",
+							"border-style": "Solid",
+							"border-color": "#000"
+						}
+					}
+				},
+				"tablet": {
+					"--columns": 2
+				},
+				"mobile": {
+					"--columns": 1
+				}
 			}
 		},
 		"postStructure": {
@@ -50,7 +105,7 @@
 					"icon": "heading",
 					"position": 2,
 					"visible": true,
-					"link": true
+					"link": false
 				},
 				"author": {
 					"nameInEditor": "Author",
@@ -97,6 +152,8 @@
 				"searchMode": "noSearchBar",
 				"postType": ["post"],
 				"relevantToCurrentPage": false,
+				"orderBy": "date",
+				"order": "DESC",
 				
 				"paginationScroll": false,
 				"paginationNextText": "Next",

@@ -117,7 +117,7 @@ function wpt_searchbar(string $uniq_post_key, string $value) : string {
 function wpt_post_image(int $post_ID) : string {
     ob_start();
     if (has_post_thumbnail($post_ID)): ?>
-        <picture class="post-img"> <?=
+        <picture class="post-img wp-block-image"> <?=
             // Strip the width/height attributes WordPress adds automatically
             preg_replace('/\s(width|height)="[^"]*"/', "", get_the_post_thumbnail($post_ID, "medium_large", [
                 "loading" => "lazy",
@@ -144,7 +144,7 @@ function wpt_post_header(int $post_ID, string $header_tag) : string {
     }
 
     $title = esc_html(get_the_title($post_ID));
-    return "<$header_tag class='post_header'>$title</$header_tag>";
+    return "<$header_tag class='post_header wp-block-heading'>$title</$header_tag>";
 }
 
 /**
@@ -235,7 +235,7 @@ function wpt_post_excerpt(int $post_ID, string $mode, int $amount_of_words = 30)
     // Removes HTML and cuts the text to the amount of words, adds "…" if cut
     $text = esc_html(wp_trim_words($text, $amount_of_words));
 
-    return "<p class='post_excerpt'>$text</p>";
+    return "<p class='post_excerpt wp-block-paragraph'>$text</p>";
 }
 
 /**
@@ -249,5 +249,5 @@ function wpt_post_button(int $post_ID, string $text = "Read more") : string {
     $link = esc_url(get_permalink($post_ID));
     $text = esc_html($text);
 
-    return "<a class='post_button' href='$link'>$text</a>";
+    return "<a class='post_button wp-element-button' href='$link'>$text</a>";
 }

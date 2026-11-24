@@ -8,15 +8,12 @@ if ( ! defined( "ABSPATH" ) ) {
  *
  * @param   array  $attributes   The block attributes
  * @param   int    $current_page The page to show
- * @param   string $page_key     The query arg the page number is set on, e.g. "cphd-post-1"
- * @param   string $search       The search term fore relevance, if empty value defaults to ""
+ * @param   string $page_key     The query arg the page number is set on, e.g. "wpt-post-X", if empty value defaults to 1
+ * @param   string $search       The search term fore relevance, e.g. "wpt-post-X-search", if empty value defaults to ""
  * @return  string               Empty string if there are no posts
  */
 function wpt_post_inner(array $attributes, int $current_page = 1, string $page_key = "", string $search = "") :string {
     $behaviors = $attributes["behaviors"] ?? [];
-    $post_structure = $attributes["postStructure"] ?? [];
-    $pagination_mode = $behaviors["paginationMode"] ?? "noPagination";
-    $search_mode = $behaviors["searchMode"] ?? "noSearchBar";
 
     //----- Start query -----
     $query_args = [
@@ -24,8 +21,8 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
         "posts_per_page"      => (int) ($behaviors["totalPosts"] ?? 3),
         "post_status"         => "publish",
         "ignore_sticky_posts" => true,
-        "orderby"             => "date",
-        "order"               => "DESC",
+        "orderby"             => ($behaviors["orderby"] ?? "date"),
+        "order"               => ($behaviors["order"] ?? "DESC"),
     ];
 
     //----- Removes current page/post -----
@@ -35,12 +32,14 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
     }
 
     //----- Pagination -----
+    $pagination_mode = $behaviors["paginationMode"] ?? "noPagination";
     if ($pagination_mode !== "noPagination") {
         $query_args["paged"] = $current_page;
     }
 
     //----- Search -----
-    if ($search_mode !== "noSearchBar") {
+    $search_mode = $behaviors["searchMode"] ?? "noSearchBar";
+    if ($search_mode !== "noSearchBar" && $search !== "") {
         $query_args["s"] = $search;
         $query_args["orderby"] = "relevance";
     }
@@ -49,7 +48,7 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
     // The featured post is the newest post with the "featured" category, 0 = no featured post
     // Featured gets removed when searching
     $featured_ID = 0;
-    if (!empty($behaviors["featuredPost"]) && $search === "") {
+    if (!empty(rest_sanitize_boolean($behaviors["featuredPost"])) && $search === "") {
         $featured_ids = (new WP_Query([
             "post_type"           => $query_args["post_type"],
             "post_status"         => "publish",
@@ -57,8 +56,8 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
             "post__not_in"        => $current_page_ID !== 0 ? [$current_page_ID] : [],
             "posts_per_page"      => 1,
             "ignore_sticky_posts" => true,
-            "orderby"             => "date",
-            "order"               => "DESC",
+            "orderby"             => ($behaviors["orderby"] ?? "date"),
+            "order"               => ($behaviors["order"] ?? "DESC"),
             "fields"              => "ids",
         ]))->posts;
 
@@ -71,7 +70,7 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
 
     // Only on page 1 = hide the featured post on the other pages
     $show_featured = $featured_ID !== 0;
-    if (!empty($behaviors["featuredOnlyOnPageOne"]) && $current_page !== 1) {
+    if (!empty(rest_sanitize_boolean($behaviors["featuredOnlyOnPageOne"])) && $current_page !== 1) {
         $show_featured = false;
     }
 
@@ -164,6 +163,7 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
     }
 
     // Sort the post parts by their position from the editor, keeps the keys
+    $post_structure = $attributes["postStructure"] ?? [];
     uasort($post_structure, function ($a, $b) {
         return $a["position"] - $b["position"];
     });
@@ -213,7 +213,7 @@ function wpt_post_article(int $post_ID, array $post_structure, array $behaviors,
         // Build each part of the post in the order from the editor
         foreach ($post_structure as $key => $part) {
             // Skip the parts that are hidden in the editor
-            if (empty($part["visible"])) continue;
+            if (empty(rest_sanitize_boolean($part["visible"]))) continue;
 
             // Get the html fore this part
             $html = "";
@@ -231,7 +231,7 @@ function wpt_post_article(int $post_ID, array $post_structure, array $behaviors,
                     $html = wpt_post_date($post_ID, $behaviors["datePattern"] ?? "d M. Y", $behaviors["dateMode"] ?? "edited", $behaviors["datePrefixCreated"] ?? "Created at ", $behaviors["datePrefixEdited"] ?? "Edited at ");
                     break;
                 case "category":
-                    $html = wpt_post_categories($post_ID, (int) ($behaviors["categoriesAmount"] ?? 2), $behaviors["categoriesShowUncategorized"] ?? false);
+                    $html = wpt_post_categories($post_ID, (int) ($behaviors["categoriesAmount"] ?? 2), rest_sanitize_boolean($behaviors["categoriesShowUncategorized"] ?? false));
                     break;
                 case "excerpt":
                     $html = wpt_post_excerpt($post_ID, $behaviors["excerptMode"] ?? "preferExcerpt", (int) ($behaviors["excerptLength"] ?? 30));
@@ -278,9 +278,9 @@ function wpt_post_sort_by_relevance(array $query_args, int $current_page_ID, arr
     $keywords = array_unique($keywords);
     if (empty($keywords)) return $query_args;
 
-    // Get the posts to compare, max the 75 first so it stays fast
+    // Get the posts to compare, max the 100 first so it stays fast
     $candidate_args = $query_args;
-    $candidate_args["posts_per_page"] = 75;
+    $candidate_args["posts_per_page"] = 100;
     $candidate_args["no_found_rows"] = true;
     $candidate_args["update_post_meta_cache"] = false;
     unset($candidate_args["paged"]);

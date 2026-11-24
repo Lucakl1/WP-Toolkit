@@ -45,3 +45,17 @@ add_action( "enqueue_block_assets", function () {
     wp_enqueue_script_module("wp-toolkit-main-js", get_template_directory_uri() . "/assets/js/main.js", [], $ver);
 } );
 
+// Remove WordPress's default presets (colors, gradients, font sizes, aspect ratios...)
+// so their CSS variables aren't printed. The theme's own presets are kept.
+add_filter("wp_theme_json_data_default", function ($theme_json) {
+    $data = $theme_json->get_data();
+
+    unset($data["settings"]["color"]["palette"]);
+    unset($data["settings"]["color"]["gradients"]);
+    unset($data["settings"]["color"]["duotone"]);
+    unset($data["settings"]["typography"]["fontSizes"]);
+    unset($data["settings"]["dimensions"]["aspectRatios"]);
+    unset($data["settings"]["shadow"]["presets"]);
+
+    return new WP_Theme_JSON_Data($data, "default");
+});

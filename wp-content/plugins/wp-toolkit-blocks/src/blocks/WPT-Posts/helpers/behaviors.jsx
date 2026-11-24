@@ -48,69 +48,104 @@ function Behaviors(attributes, setAttributes) {
 
     return (
         <>
-            <TextControl
-                label={labelWithInfoBox("Total posts", "How many post's should be shown", "if pagination is selected it counts pr. page")}
-                type="number"
-                placeholder={3}
-                value={getBehavior("totalPosts")}
-                onChange={(newValue) =>
-                    setBehavior("totalPosts", newValue)
-                }
-                onBlur={(input) => {
-                    const val = input.target.value;
-                    setBehavior("totalPosts", cleanValue(val, 3));
-                }}
-            />
-            {/* Saved as slugs in behaviors.postType, but shown to the user as labels */}
-            <FormTokenField
-                __experimentalExpandOnFocus
-                help={false}
-                label={labelWithInfoBox("Post types", "Which post types to show posts from", "Empty means 'post'")}
-                value={postTypeOptions
-                    .filter((option) => getBehavior("postType", []).includes(option.value))
-                    .map((option) => option.label)}
-                suggestions={postTypeOptions.map((option) => option.label)}
-                onChange={(labels) => {
-                    // turn the picked labels back into slugs before saving
-                    const postTypes = postTypeOptions
-                        .filter((option) => labels.includes(option.label))
-                        .map((option) => option.value);
-                    setBehavior("postType", postTypes);
-                }}
-            />
-            <SelectControl
-                label={labelWithInfoBox("Pagination", "If and where to show the pagination")}
-                value={getBehavior("paginationMode", "noPagination")}
-                onChange={(newValue) => {
-                    setBehavior("paginationMode", newValue);
-                }}
-                options={[
-                    { label: "No pagination", value: "noPagination" },
-                    { label: "Top", value: "top" },
-                    { label: "Bottom", value: "bottom" },
-                    { label: "Bottom and top", value: "both" },
-                ]}
-            />
-            <SelectControl
-                label={labelWithInfoBox("Search bar", "If and where to show the Search bar")}
-                value={getBehavior("searchMode", "noSearchBar")}
-                onChange={(newValue) => {
-                    setBehavior("searchMode", newValue);
-                }}
-                options={[
-                    { label: "No search bar", value: "noSearchBar" },
-                    { label: "Top", value: "top" },
-                    { label: "Bottom", value: "bottom" },
-                    { label: "Bottom and top", value: "both" },
-                ]}
-            />
-            <ToggleControl
-                label={labelWithInfoBox("Prioritize relevant posts", "Uses the title and content of the current page to find relevant posts")}
-                checked={getBehavior("relevantToCurrentPage", false)}
-                onChange={(value) =>
-                    setBehavior("relevantToCurrentPage", value)
-                }
-            />
+            <PanelBody
+                className="__settings-panel"
+                title="General"
+                initialOpen={false}
+            >
+                <TextControl
+                    label={labelWithInfoBox("Total posts", "How many post's should be shown", "if pagination is selected it counts pr. page")}
+                    type="number"
+                    placeholder={3}
+                    value={getBehavior("totalPosts")}
+                    onChange={(newValue) =>
+                        setBehavior("totalPosts", newValue)
+                    }
+                    onBlur={(input) => {
+                        const val = input.target.value;
+                        setBehavior("totalPosts", cleanValue(val, 3));
+                    }}
+                />
+                {/* Saved as slugs in behaviors.postType, but shown to the user as labels */}
+                <FormTokenField
+                    __experimentalExpandOnFocus
+                    help={false}
+                    label={labelWithInfoBox("Post types", "Which post types to show posts from", "Empty means 'post'")}
+                    value={postTypeOptions
+                        .filter((option) => getBehavior("postType", []).includes(option.value))
+                        .map((option) => option.label)}
+                    suggestions={postTypeOptions.map((option) => option.label)}
+                    onChange={(labels) => {
+                        // turn the picked labels back into slugs before saving
+                        const postTypes = postTypeOptions
+                            .filter((option) => labels.includes(option.label))
+                            .map((option) => option.value);
+                        setBehavior("postType", postTypes);
+                    }}
+                />
+                <SelectControl
+                    label={labelWithInfoBox("Pagination", "If and where to show the pagination")}
+                    value={getBehavior("paginationMode", "noPagination")}
+                    onChange={(newValue) => {
+                        setBehavior("paginationMode", newValue);
+                    }}
+                    options={[
+                        { label: "No pagination", value: "noPagination" },
+                        { label: "Top", value: "top" },
+                        { label: "Bottom", value: "bottom" },
+                        { label: "Bottom and top", value: "both" },
+                    ]}
+                />
+                <SelectControl
+                    label={labelWithInfoBox("Search bar", "If and where to show the Search bar")}
+                    value={getBehavior("searchMode", "noSearchBar")}
+                    onChange={(newValue) => {
+                        setBehavior("searchMode", newValue);
+                    }}
+                    options={[
+                        { label: "No search bar", value: "noSearchBar" },
+                        { label: "Top", value: "top" },
+                        { label: "Bottom", value: "bottom" },
+                        { label: "Bottom and top", value: "both" },
+                    ]}
+                />
+                <ToggleControl
+                    label={labelWithInfoBox("Prioritize relevant posts", "Uses the title and content of the current page to find relevant posts")}
+                    checked={getBehavior("relevantToCurrentPage", false)}
+                    onChange={(value) =>
+                        setBehavior("relevantToCurrentPage", value)
+                    }
+                />
+                <SelectControl
+                    label={labelWithInfoBox("Order by", "How the standard order how the query should be")}
+                    value={getBehavior("orderby", "date")}
+                    onChange={(newValue) => {
+                        setBehavior("orderby", newValue);
+                    }}
+                    options={[
+                        { label: "None", value: "none" },
+                        { label: "ID", value: "ID" },
+                        { label: "Author", value: "author" },
+                        { label: "Title", value: "title" },
+                        { label: "Slug", value: "name" },
+                        { label: "Type", value: "type" },
+                        { label: "Date", value: "date" },
+                        { label: "Modified", value: "modified" },
+                        { label: "Random", value: "rand" },
+                    ]}
+                />
+                <SelectControl
+                    label={labelWithInfoBox("Order", "ASC --> (1, 2, 3; a, b, c)", "DESC --> (3, 2, 1; c, b, a)")}
+                    value={getBehavior("order", "DESC")}
+                    onChange={(newValue) => {
+                        setBehavior("order", newValue);
+                    }}
+                    options={[
+                        { label: "ASC", value: "ASC" },
+                        { label: "DESC", value: "DESC" },
+                    ]}
+                />
+            </PanelBody>
             {getBehavior("paginationMode", "noPagination") !== "noPagination" && (
                 <PanelBody
                     className="__settings-panel"
@@ -340,7 +375,7 @@ function Behaviors(attributes, setAttributes) {
                 initialOpen={false}
             >
                 <ToggleControl
-                    label={labelWithInfoBox("Show a featured post", "The featured post is the post with the 'featured' category")}
+                    label={labelWithInfoBox("Show a featured post", "The featured post is the post with the 'featured' category", "it adds a post on top of the other posts")}
                     checked={getBehavior("featuredPost", false)}
                     onChange={(value) =>
                         setBehavior("featuredPost", value)

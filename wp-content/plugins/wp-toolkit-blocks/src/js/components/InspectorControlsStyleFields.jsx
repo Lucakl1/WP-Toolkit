@@ -206,7 +206,7 @@ function WPTSelector({ label, styleName, responsiveHelperFunctions, options, lin
 
     //Ensure field is an array and give it a default option fore reseting
     const selectOptions = [
-        { label: "Not specified", value: "" },
+        { label: "-", value: "" },
         ...(Array.isArray(options) ? options : []),
     ];
 

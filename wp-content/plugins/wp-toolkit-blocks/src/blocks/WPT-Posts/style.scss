@@ -1,20 +1,18 @@
 .wp-block-wpt-posts {
     .posts {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 1rem;
-        width: 100%;
+        grid-template-columns: repeat(var(--columns, 3), 1fr);
+         width: 100%;
     }
 
     .post-img {
         display: block;
         width: 100%;
+    }
 
-        img {
-            max-width: 100%;
-            max-height: 150px;
-            object-fit: cover;
-        }
+    .post_button  {
+        display: block;
+        width: fit-content;
     }
 
     .wpt-search .submit-button, .wpt-search .submit-button svg {
@@ -23,43 +21,35 @@
 		aspect-ratio: 1 / 1;
 		background: transparent;
 	}
-}
 
-//temp remove later
-.wp-block-wpt-posts form {
-	padding: 12px 0;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	list-style: none;
-	gap: 12px;
+    .wpt-pagination ul {
+        display: flex;
+        align-items: flex-end;
+        list-style: none;
+        flex-wrap: wrap;
 
-	input {
-		border: 1px solid black;
-	}
-}
+        li {
+            overflow: hidden;
 
-.wpt-pagination ul {
-    display: flex;
-    align-items: flex-end;
-    list-style: none;
-    flex-wrap: wrap;
+            a {
+                text-align: center;
 
-    justify-content: inherit;
-    gap: 16px;
-
-    li {
-        overflow: hidden;
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            text-align: center;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: inherit;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: inherit;
+                background-color: inherit;
+                line-height: 1;
+                height: 100%;
+                width: 100%;
+            }
         }
     }
+
+    .wpt-search {
+        display: flex;
+        align-items: center;
+        list-style: none;
+    }
+    
 }

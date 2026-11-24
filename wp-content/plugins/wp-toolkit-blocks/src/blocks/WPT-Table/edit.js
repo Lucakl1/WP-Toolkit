@@ -419,12 +419,6 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         </PanelBody>
                     </PanelBody>
 
-                    <WPTColor
-                        label={labelWithInfoBox("Background Color")}
-                        styleName="background-color"
-                        responsiveHelperFunctions={responsiveHelperFunctions}
-                    />
-
                     <WPTBoxControl
                         label={labelWithInfoBox("Padding")}
                         styleNames={[
@@ -457,6 +451,11 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         ]}
                         responsiveHelperFunctions={responsiveHelperFunctions}
                         presets={"spacingSizes"}
+                    />
+                    <WPTColor
+                        label={labelWithInfoBox("Background Color")}
+                        styleName="background-color"
+                        responsiveHelperFunctions={responsiveHelperFunctions}
                     />
 
                 </PanelBody>
