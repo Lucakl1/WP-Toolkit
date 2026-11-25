@@ -28,6 +28,7 @@ services:
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
       WORDPRESS_CONFIG_EXTRA: |
         define('FS_METHOD', 'direct');
+        define('WP_DEVELOPMENT_MODE', 'theme');
     volumes:
       - wp_data:/var/www/html
       - ./wp-content:/var/www/html/wp-content

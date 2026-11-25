@@ -82,6 +82,8 @@ jobs:
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/css themes/wp-toolkit-theme/assets/css
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/js themes/wp-toolkit-theme/assets/js
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/templates themes/wp-toolkit-theme/templates
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/parts themes/wp-toolkit-theme/parts
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/patterns themes/wp-toolkit-theme/patterns
 
           # Theme: upload individual files
           put -O themes/wp-toolkit-theme wp-content/themes/wp-toolkit-theme/functions.php
