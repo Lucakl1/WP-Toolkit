@@ -1,3 +1,9 @@
+// This component doesn't have a margin-bttom fore some reason
 .components-form-token-field {
     margin-bottom: 16px;
+}
+
+// So that links aren't clickin on in editor
+.wp-block-wpt-posts * {
+    pointer-events: none;
 }
