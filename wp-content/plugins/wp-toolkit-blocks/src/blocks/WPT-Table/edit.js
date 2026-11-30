@@ -16,7 +16,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     const { squaresButtons } = useSquaresButtons(attributes, setAttributes);
 
-    //A getter and setter fore the current resposiv breakpoint
+    // A getter and setter for the current responsive breakpoint
     const [currentBreakpoint, setCurrentBreakpoint] = useState("desktop");
 
     //A list of the different breakpoints names

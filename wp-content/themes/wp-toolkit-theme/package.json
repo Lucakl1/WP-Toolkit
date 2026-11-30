@@ -5,6 +5,10 @@
   "author": "Luca E. Klæø",
   "license": "GPL-2.0-or-later",
   "type": "module",
+  "engines": {
+		"node": ">=24",
+      	"npm": ">=11"
+	},
   "scripts": {
     "build": "node esbuild.js",
     "dev": "node esbuild.js --dev",

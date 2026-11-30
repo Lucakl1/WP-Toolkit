@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpt/faq",
+	"version": "1.0.0",
+	"title": "WPT faq",
+	"category": "wpt",
+	"icon": "smiley",
+	"description": "A responsive faq module",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "wpt-faq",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js",
+	"attributes": {
+		"generatedCSS": {
+			"type": "string",
+			"default": ""
+		},
+		"breakPoints": {
+			"type": "object",
+			"default": {
+				"tablet": 980,
+				"mobile": 768
+			}
+		},
+		"responsiveStyles": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"color": "",
+					"font-size": "",
+					"display": "",
+					".texts": {
+						"font-weight": ""
+					}
+				}
+			}
+		},
+		"behaviors": {
+			"type": "object",
+			"default": {
+				"headingType": "h2",
+				"accordionModeOptions": "multiAccordion",
+				"openMode": "allClosed"
+			}
+		},
+		"faqs": {
+			"type": "array",
+			"default": [
+				{"question": "question 1", "answear": "answear 1"}
+			]
+		}
+	}
+}
