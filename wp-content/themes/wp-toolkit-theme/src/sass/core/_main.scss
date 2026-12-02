@@ -1,6 +1,7 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/themeSettings" as *;
 
+// --- Boiler plate css ---
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -15,6 +16,7 @@
   box-sizing: border-box;
 }
 
+// --- Scroll behavior ---
 html, body {
   scroll-behavior: smooth;
   
@@ -23,18 +25,23 @@ html, body {
   }
 }
 
+// --- Button color transistion ---
 .wp-element-button,
 .wp-block-button__link {
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 main {
-  //A way fore divs or set html tags to have the content size
-  // but still allow fore background color or images
+  // A way for divs or set HTML tags to have the content size
+  // But still allow for background colors or images
   .entry-content > div,
   .content-width {
     width: 100%;
-    padding-left: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--glabal--padding-content));
-    padding-right: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--glabal--padding-content));
+    padding-left: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--global--padding-inner));
+    padding-right: max(calc((100% - $contentWidth) / 2), var(--wpt-theme--global--padding-inner));
   }
+}
+
+hr.is-style-wide {
+  width: 100%;
 }

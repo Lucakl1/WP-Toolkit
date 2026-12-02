@@ -1,15 +1,26 @@
-//Breakpoints fore the mixins
+// Breakpoints used by the media query mixins
+// Each value is the screen width where the layout switches
 $mobileWidth: 768px;
 $tabletWidth: 980px;
 $desktopWidth: 1440px;
 
-//Padding outside a section
-//This means no coloring can be on the padding, only the sites background color
-$Padding: 64px;
-$PaddingMobile: 16px;
-
-//Padding and size inside a section
-//This means coloring and images can fill out
+// Max width of the content inside a section
+// Keeps text and elements from stretching too wide on large screens
 $contentWidth: 1280px;
-$paddingContent: 32px;
-$paddingContentMobile: 16px;
+
+// Outer padding: the space outside a section (left and right only)
+// This space always shows the site's background color,
+// so section colors and images do not reach into it
+$paddingOuter: 64px;
+$paddingOuterMobile: 16px;
+
+// Inner padding: the space inside a section (left and right only)
+// The section's background color or image fills this space,
+// but the content itself stays inside it
+$paddingInner: 32px;
+$paddingInnerMobile: 16px;
+
+// Vertical padding: the space at the top and bottom inside a section
+// The section's background color or image also fills this space
+$paddingVertical: 64px;
+$paddingVerticalMobile: 48px;

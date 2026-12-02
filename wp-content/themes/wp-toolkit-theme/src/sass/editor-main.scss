@@ -1,6 +1,13 @@
 @use "abstracts/index" as *;
 
-.editor-post-title {
-  font-size: var(--wp--preset--font-size--h1, 48px);
-  padding-bottom: 64px;
+// The name on top of all page's and posts in editor
+.edit-post-visual-editor__post-title-wrapper {
+  margin-top: 0 !important;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 2rem;
+
+  .editor-post-title {
+    font-size: var(--wp--preset--font-size--h1, 48px);
+    padding: 1rem 0;
+  }
 }

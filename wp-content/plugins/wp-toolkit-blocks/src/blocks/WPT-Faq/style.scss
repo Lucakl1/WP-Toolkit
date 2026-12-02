@@ -1,0 +1,55 @@
+.wp-block-wpt-faq {
+    --closed-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='12' fill='none'%3E%3Cpath fill='%23333' d='M4.78.66v4.53H.25v1.7h4.53v4.52h1.7V6.88H11v-1.7H6.47V.67h-1.7Z'/%3E%3C/svg%3E");
+    --open-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25' fill='none'%3E%3Cpath d='M17.708 13.5417H5.20801V11.4584H17.708V13.5417Z' fill='%23333333'/%3E%3C/svg%3E");
+    --transision-speed: var(--ts-s, 0.3s);
+
+    .faq-item {
+        .faq-question {
+            cursor: pointer;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            color: var(--wp--preset--color--black, #000);
+            font-size: 16px;
+            padding-right: 32px;
+
+            &::after {
+                content: var(--closed-icon);
+                position: absolute;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 25px;
+                height: 25px;
+        
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        &.open .faq-question::after {
+            content: var(--open-icon);
+        }
+
+        // Remove the default <p> margin, margin can be set in the editor instead
+        .faq-answer-text {
+            margin: 0;
+        }
+    }
+
+    // Answers start closed, view.js sets the height when an item opens (flat lists always show)
+    &:not([data-accordion-mode="flatList"]) .faq-answer {
+        overflow: hidden;
+        max-height: 0;
+        margin: 0;
+        transition: max-height var(--transision-speed) ease;
+    }
+
+    // Items that start open (set in php) are shown right away, so nothing animates on page load
+    &:not([data-accordion-mode="flatList"]) .faq-item.open .faq-answer {
+        max-height: none;
+    }
+}

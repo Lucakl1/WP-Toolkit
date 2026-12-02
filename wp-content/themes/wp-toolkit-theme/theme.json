@@ -172,8 +172,6 @@
       "customSpacingSize": true,
       "defaultSpacingSizes": false,
       "spacingSizes": [
-        { "slug": "button-top-bottom", "size": "0.3rem",    "name": "Button Top-Bottom" },
-        { "slug": "button-right-left", "size": "1.2rem",    "name": "Button Right-Left" },
         { "slug": "0",     "size": "0.5rem",    "name": "XS" },
         { "slug": "20",    "size": "1rem",      "name": "S" },
         { "slug": "40",    "size": "1.5rem",    "name": "M" },
@@ -207,11 +205,7 @@
       "lineHeight": "1.2"
     },
     "spacing": {
-      "blockGap": "0",
-      "padding": {
-        "left": "var(--wpt-theme--global--padding-side)",
-        "right": "var(--wpt-theme--global--padding-side)"
-      }
+      "blockGap": "0"
     },
     "elements": {
       "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--h-1)", "fontWeight": "700", "lineHeight": "1" } },
@@ -231,10 +225,10 @@
         "typography": { "fontSize": "var(--wp--preset--font-size--p)" },
         "spacing": {
           "padding": {
-            "top": "var(--wp--preset--spacing--button-top-bottom)",
-            "bottom": "var(--wp--preset--spacing--button-top-bottom)",
-            "left": "var(--wp--preset--spacing--button-right-left)",
-            "right": "var(--wp--preset--spacing--button-right-left)"
+            "top": "0.3rem",
+            "bottom": "0.3rem",
+            "left": "1.2rem",
+            "right": "1.2rem"
           }
         },
         ":hover": {

@@ -21,7 +21,7 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
         "posts_per_page"      => (int) ($behaviors["totalPosts"] ?? 3),
         "post_status"         => "publish",
         "ignore_sticky_posts" => true,
-        "orderby"             => ($behaviors["orderby"] ?? "date"),
+        "orderby"             => ($behaviors["orderBy"] ?? "date"),
         "order"               => ($behaviors["order"] ?? "DESC"),
     ];
 
@@ -56,7 +56,7 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
             "post__not_in"        => $current_page_ID !== 0 ? [$current_page_ID] : [],
             "posts_per_page"      => 1,
             "ignore_sticky_posts" => true,
-            "orderby"             => ($behaviors["orderby"] ?? "date"),
+            "orderby"             => ($behaviors["orderBy"] ?? "date"),
             "order"               => ($behaviors["order"] ?? "DESC"),
             "fields"              => "ids",
         ]))->posts;

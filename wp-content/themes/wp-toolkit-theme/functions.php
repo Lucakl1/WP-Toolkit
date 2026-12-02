@@ -8,12 +8,17 @@ add_action( "after_setup_theme", function () {
     add_theme_support( "responsive-embeds" );
 });
 
+// Own pattern category, so all the theme's patterns are grouped together
+add_action( "init", function () {
+    register_block_pattern_category( "wp-toolkit", [ "label" => "WP Toolkit" ] );
+});
+
 // Only load CSS for core blocks that are actually used on the page
 add_filter( "should_load_separate_core_block_assets", "__return_true" );
 
 add_filter( "render_block", function ( $block_content ) {
     return str_replace( "%%THEME_URI%%", get_template_directory_uri(), $block_content );
-} );
+});
 
 // Erstat %%THEME_URI%% i template-filer ved indlæsning fra disk.
 // Dækker både frontend (render_block) og block-editor (get_block_template*).
@@ -22,9 +27,9 @@ add_filter( "get_block_template", function ( $block_template ) {
         $block_template->content = str_replace( "%%THEME_URI%%", get_template_directory_uri(), $block_template->content );
     }
     return $block_template;
-} );
+});
 
-//theme templates
+// Theme templates
 add_filter( "get_block_templates", function ( $block_templates ) {
     $theme_uri = get_template_directory_uri();
     foreach ( $block_templates as $template ) {
@@ -33,9 +38,9 @@ add_filter( "get_block_templates", function ( $block_templates ) {
         }
     }
     return $block_templates;
-} );
+});
 
-//theme script and styles
+// Theme script and styles
 add_action( "enqueue_block_assets", function () {
     $ver = wp_get_theme()->get( "Version" );
 

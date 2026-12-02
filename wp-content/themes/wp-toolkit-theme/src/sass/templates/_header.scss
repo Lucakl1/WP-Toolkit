@@ -1,8 +1,35 @@
 @use "../abstracts/mixins" as *;
 
 header {
-  max-width: calc(var(--wpt-theme--global--size) + (var(--wpt-theme--global--padding-side) * 2));
   width: 100%;
-  margin: 0 auto;
-  padding: 0 var(--wpt-theme--global--padding-side);
+}
+
+// Called "Header" in editor
+header > div,
+.header {
+  padding: 16px var(--wpt-theme--global--padding-outer);
+  width: 100%;
+
+  // Called "Content-width (section)" in editor
+  > div {
+    width: 100%;
+    margin: 0 auto;
+    max-width: var(--wpt-theme--global--size);
+  }
+}
+
+// Mobile burger menu
+// Same selector as WordPress + "header", so it overwrite the default padding
+header .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
+  padding: 16px var(--wpt-theme--global--padding-outer);
+  
+  // Menu items to the left
+  --navigation-layout-justification-setting: flex-start;
+
+  // Cross on top of the burger icon (position is set in mobile-menu.js)
+  .wp-block-navigation__responsive-container-close {
+    position: fixed;
+    top: var(--wpt-menu-close-top, 16px);
+    right: var(--wpt-menu-close-right, var(--wpt-theme--global--padding-outer));
+  }
 }

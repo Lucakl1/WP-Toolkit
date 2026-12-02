@@ -8,6 +8,7 @@ import metadata from "./block.json";
 import { ResponsiveStyleSettings, useResponsiveStyles } from "../../js/InspectorControlsResponsiveHelpers";
 import { WPTColor, WPTTextControl, WPTSelector, WPTBoxControl } from "../../js/components/InspectorControlsStyleFields";
 import { labelWithInfoBox } from "../../js/InspectorControlsHelper";
+import { TextStyles, BorderStyles } from "../../js/components/InspectorControlsStyleGroups";
 import { generateCSS } from "../../js/styleGenerator";
 import { useDragHandle } from "./helpers/dragHandle";
 import { Behaviors } from "./helpers/behaviors";
@@ -16,7 +17,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
     const blockName = "wpt-posts";
     const { breakPoints, generatedCSS } = attributes;
 
-    //A getter and setter fore the current resposiv breakpoint
+    // A getter and setter for the current responsive breakpoint
     const [currentBreakpoint, setCurrentBreakpoint] = useState("desktop");
 
     //A list of the different breakpoints names
@@ -67,7 +68,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <PanelBody
                     className="__settings-panel"
                     title="Settings"
-                    initialOpen={false}
+                    initialOpen={true}
                 >
                     { useDragHandle(attributes, setAttributes) }
 
@@ -147,49 +148,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             styleName=".post_header/margin-bottom"
                             responsiveHelperFunctions={responsiveHelperFunctions}
                         />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName=".post_header/font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName=".post_header/font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName=".post_header/text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text decoration")}
-                            styleName=".post_category/text-decoration"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "None", value: "none" },
-                                { label: "Underline", value: "underline" },
-                                { label: "Overline", value: "overline" },
-                                { label: "Grammar error", value: "grammar-error" },
-                                { label: "Line though", value: "line-through" },
-                                { label: "Spelling error", value: "spelling-error" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName=".post_header/color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
+                        { TextStyles(".post_header/", responsiveHelperFunctions) }
                     </PanelBody>
                     <PanelBody
                         className="__settings-panel"
@@ -212,49 +171,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             responsiveHelperFunctions={responsiveHelperFunctions}
                             suffix=""
                         />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName=".post_author/font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName=".post_author/font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName=".post_author/text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text decoration")}
-                            styleName=".post_category/text-decoration"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "None", value: "none" },
-                                { label: "Underline", value: "underline" },
-                                { label: "Overline", value: "overline" },
-                                { label: "Grammar error", value: "grammar-error" },
-                                { label: "Line though", value: "line-through" },
-                                { label: "Spelling error", value: "spelling-error" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName=".post_author/color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
+                        { TextStyles(".post_author/", responsiveHelperFunctions) }
                     </PanelBody>
                     <PanelBody
                         className="__settings-panel"
@@ -277,49 +194,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             responsiveHelperFunctions={responsiveHelperFunctions}
                             suffix=""
                         />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName=".post_date/font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName=".post_date/font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName=".post_date/text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text decoration")}
-                            styleName=".post_category/text-decoration"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "None", value: "none" },
-                                { label: "Underline", value: "underline" },
-                                { label: "Overline", value: "overline" },
-                                { label: "Grammar error", value: "grammar-error" },
-                                { label: "Line though", value: "line-through" },
-                                { label: "Spelling error", value: "spelling-error" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName=".post_date/color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
+                        { TextStyles(".post_date/", responsiveHelperFunctions) }
                     </PanelBody>
                     <PanelBody
                         className="__settings-panel"
@@ -342,49 +217,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             responsiveHelperFunctions={responsiveHelperFunctions}
                             suffix=""
                         />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName=".post_category/font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName=".post_category/font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName=".post_category/text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text decoration")}
-                            styleName=".post_category/text-decoration"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "None", value: "none" },
-                                { label: "Underline", value: "underline" },
-                                { label: "Overline", value: "overline" },
-                                { label: "Grammar error", value: "grammar-error" },
-                                { label: "Line though", value: "line-through" },
-                                { label: "Spelling error", value: "spelling-error" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName=".post_category/color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
+                        { TextStyles(".post_category/", responsiveHelperFunctions) }
                     </PanelBody>
                     <PanelBody
                         className="__settings-panel"
@@ -402,49 +235,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             responsiveHelperFunctions={responsiveHelperFunctions}
                             suffix=""
                         />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName=".post_excerpt/font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName=".post_excerpt/font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName=".post_excerpt/text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text decoration")}
-                            styleName=".post_excerpt/text-decoration"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "None", value: "none" },
-                                { label: "Underline", value: "underline" },
-                                { label: "Overline", value: "overline" },
-                                { label: "Grammar error", value: "grammar-error" },
-                                { label: "Line though", value: "line-through" },
-                                { label: "Spelling error", value: "spelling-error" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName=".post_excerpt/color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
+                        { TextStyles(".post_excerpt/", responsiveHelperFunctions) }
                     </PanelBody>
                     <PanelBody
                         className="__settings-panel"
@@ -609,39 +400,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             presets={"spacingSizes"}
                         />
 
-                        <PanelBody
-                            className="__settings-panel"
-                            title="Text"
-                            initialOpen={false}
-                        >
-                            <WPTTextControl
-                                label={labelWithInfoBox("Text Size")}
-                                styleName=".wpt-pagination/a/font-size"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                presets={"fontSize"}
-                            />
-                            <WPTTextControl
-                                label={labelWithInfoBox("Text Weight")}
-                                styleName=".wpt-pagination/a/font-weight"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                suffix=""
-                                type="number"
-                                presets={"fontWeight"}
-                            />
-                            <WPTSelector
-                                label={labelWithInfoBox("Text decoration")}
-                                styleName=".wpt-pagination/a/text-decoration"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                options={[
-                                    { label: "None", value: "none" },
-                                    { label: "Underline", value: "underline" },
-                                    { label: "Overline", value: "overline" },
-                                    { label: "Grammar error", value: "grammar-error" },
-                                    { label: "Line though", value: "line-through" },
-                                    { label: "Spelling error", value: "spelling-error" },
-                                ]}
-                            />
-                        </PanelBody>
+                        { TextStyles(".wpt-pagination/a/", responsiveHelperFunctions) }
 
                         <PanelBody
                             className="__settings-panel"
@@ -824,39 +583,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             ]}
                         />
 
-                        <PanelBody
-                            className="__settings-panel"
-                            title="Text"
-                            initialOpen={false}
-                        >
-                            <WPTTextControl
-                                label={labelWithInfoBox("Text Size")}
-                                styleName=".wpt-search/input/font-size"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                presets={"fontSize"}
-                            />
-                            <WPTTextControl
-                                label={labelWithInfoBox("Text Weight")}
-                                styleName=".wpt-search/input/font-weight"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                suffix=""
-                                type="number"
-                                presets={"fontWeight"}
-                            />
-                            <WPTSelector
-                                label={labelWithInfoBox("Text decoration")}
-                                styleName=".wpt-search/input/text-decoration"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                options={[
-                                    { label: "None", value: "none" },
-                                    { label: "Underline", value: "underline" },
-                                    { label: "Overline", value: "overline" },
-                                    { label: "Grammar error", value: "grammar-error" },
-                                    { label: "Line though", value: "line-through" },
-                                    { label: "Spelling error", value: "spelling-error" },
-                                ]}
-                            />
-                        </PanelBody>
+                        { TextStyles(".wpt-search/input/", responsiveHelperFunctions) }
 
                         <PanelBody
                             className="__settings-panel"
@@ -879,47 +606,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                                 responsiveHelperFunctions={responsiveHelperFunctions}
                                 presets={"spacingSizes"}
                             />
-                            <WPTBoxControl
-                                label={labelWithInfoBox("Input border radius")}
-                                styleNames={[
-                                    ".wpt-search/input/border-top-right-radius",
-                                    ".wpt-search/input/border-top-left-radius",
-                                    ".wpt-search/input/border-bottom-right-radius",
-                                    ".wpt-search/input/border-bottom-left-radius",
-                                ]}
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                corners={true}
-                            />
-                            <WPTBoxControl
-                                label={labelWithInfoBox("Border Width", "The border width on the table's border", "Set to 0 to remove the border")}
-                                styleNames={[
-                                    ".wpt-search/input/border-top-width",
-                                    ".wpt-search/input/border-right-width",
-                                    ".wpt-search/input/border-bottom-width",
-                                    ".wpt-search/input/border-left-width",
-                                ]}
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                            />
-                            <WPTSelector
-                                label={labelWithInfoBox("Border style")}
-                                styleName=".wpt-search/input/border-style"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                                options={[
-                                    { label: "Dotted", value: "dotted" },
-                                    { label: "Dashed", value: "dashed" },
-                                    { label: "Solid", value: "solid" },
-                                    { label: "Double", value: "double" },
-                                    { label: "Groove", value: "groove" },
-                                    { label: "Ridge", value: "ridge" },
-                                    { label: "Inset", value: "inset" },
-                                    { label: "Outset", value: "outset" },
-                                ]}
-                            />
-                            <WPTColor
-                                label={labelWithInfoBox("Border Color")}
-                                styleName=".wpt-search/input/border-color"
-                                responsiveHelperFunctions={responsiveHelperFunctions}
-                            />
+                            { BorderStyles(".wpt-search/input/", responsiveHelperFunctions) }
                         </PanelBody>
                         <PanelBody
                             className="__settings-panel"

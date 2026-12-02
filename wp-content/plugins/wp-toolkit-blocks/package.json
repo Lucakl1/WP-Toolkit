@@ -4,6 +4,10 @@
 	"description": "A collection of custom blocks",
 	"author": "Luca E. Klæø",
 	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=24",
+      	"npm": ">=11"
+	},
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
 		"dev": "wp-scripts start --webpack-copy-php",
