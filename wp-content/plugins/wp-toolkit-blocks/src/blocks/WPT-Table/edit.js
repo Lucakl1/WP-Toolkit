@@ -6,6 +6,7 @@ import { useState, useEffect } from "@wordpress/element";
 import { labelWithInfoBox, colors, cleanValue } from "../../js/InspectorControlsHelper";
 import { ResponsiveStyleSettings, useResponsiveStyles } from "../../js/InspectorControlsResponsiveHelpers";
 import { WPTColor, WPTTextControl, WPTSelector, WPTBoxControl } from "../../js/components/InspectorControlsStyleFields";
+import { TextStyles } from "../../js/components/InspectorControlsStyleGroups";
 import { generateCSS } from "../../js/styleGenerator";
 import { useSquaresButtons } from "./helpers/squareGrid";
 import { useToolbar } from "./helpers/toolBar";
@@ -164,7 +165,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                 <PanelBody
                     className="__settings-panel"
                     title="Settings"
-                    initialOpen={false}
+                    initialOpen={true}
                 >
                     <p>{labelWithInfoBox("Tabel grid", "Filled squears is selected and is part of the tabel") }</p>
                     { squaresButtons(true) }
@@ -256,49 +257,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                         </PanelBody>
                     )}
 
-                    <PanelBody
-                        className="__settings-panel"
-                        title="Text"
-                        initialOpen={false}
-                    >
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Size")}
-                            styleName="font-size"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            presets={"fontSize"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Weight")}
-                            styleName="font-weight"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            type="number"
-                            presets={"fontWeight"}
-                        />
-                        <WPTTextControl
-                            label={labelWithInfoBox("Text Font")}
-                            styleName="font-family"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            suffix=""
-                            presets={"fontFamilies"}
-                        />
-                        <WPTSelector
-                            label={labelWithInfoBox("Text Align")}
-                            styleName="text-align"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                            options={[
-                                { label: "Center", value: "center" },
-                                { label: "Left", value: "left" },
-                                { label: "Right", value: "right" },
-                                { label: "Justify", value: "justify" },
-                            ]}
-                        />
-                        <WPTColor
-                            label={labelWithInfoBox("Text Color")}
-                            styleName="color"
-                            responsiveHelperFunctions={responsiveHelperFunctions}
-                        />
-                    </PanelBody>
+                    { TextStyles("", responsiveHelperFunctions) }
 
                     <PanelBody
                         className="__settings-panel"

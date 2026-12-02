@@ -5,7 +5,7 @@
 	"version": "1.0.0",
 	"title": "WPT faq",
 	"category": "wpt",
-	"icon": "smiley",
+	"icon": "list-view",
 	"description": "A responsive faq module",
 	"example": {},
 	"supports": {
@@ -53,7 +53,7 @@
 		"faqs": {
 			"type": "array",
 			"default": [
-				{"question": "question 1", "answear": "answear 1"}
+				{"question": "question 1", "answer": "answer 1"}
 			]
 		}
 	}

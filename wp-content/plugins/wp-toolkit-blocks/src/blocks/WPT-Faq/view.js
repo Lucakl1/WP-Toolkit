@@ -1,23 +1,49 @@
-/**
- * Use this file for JavaScript code that you want to run in the front-end
- * on posts/pages that contain this block.
- *
- * When this file is defined as the value of the `viewScript` property
- * in `block.json` it will be enqueued on the front end of the site.
- *
- * Example:
- *
- * ```js
- * {
- *   "viewScript": "file:./view.js"
- * }
- * ```
- *
- * If you're not making any changes to this file because your project doesn't need any
- * JavaScript running in the front-end, then you should delete this file and remove
- * the `viewScript` property from `block.json`.
- *
- * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/#view-script
- */
+// Sets the answer's height to match whether the item is open or closed
+function updateHeight(item) {
+    const answer = item.querySelector(".faq-answer");
+    if (item.classList.contains("open")) {
+        answer.style.maxHeight = answer.scrollHeight + "px";
+    } else {
+        answer.style.maxHeight = "0px";
+    }
+}
 
-//document.addEventListener('DOMContentLoaded', function () {});
+document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-accordion-mode]").forEach((el) => {
+        switch (el.dataset.accordionMode) {
+            case "multiAccordion":
+                el.querySelectorAll(".faq-item").forEach((question) => {
+                    // Give items that start open (set in php) their height
+                    updateHeight(question);
+
+                    question.addEventListener("click", () => {
+                        question.classList.toggle("open");
+                        updateHeight(question);
+                    });
+                });
+                break;
+
+            case "soloAccordion":
+                el.querySelectorAll(".faq-item").forEach((question) => {
+                    // Give items that start open (set in php) their height
+                    updateHeight(question);
+
+                    question.addEventListener("click", () => {
+                        el.querySelectorAll(".faq-item.open").forEach((openItem) => {
+                            if (openItem !== question) {
+                                openItem.classList.remove("open");
+                                updateHeight(openItem);
+                            }
+                        });
+                        question.classList.toggle("open");
+                        updateHeight(question);
+                    });
+                });
+                break;
+
+            case "flatList":
+            //flat lists gets set in php
+                break;
+        }
+    });
+});
