@@ -81,9 +81,9 @@ function wpt_render_settings() {
         <div>
             <?php
                 global $wpdb;
-                $database_version_string = $wpdb->get_var("SELECT VERSION()");
-                $php_version_string = phpversion();
                 $wp_version = wp_get_wp_version();
+                $php_version_string = phpversion();
+                $database_version_string = $wpdb->get_var("SELECT VERSION()");
                 $os_version = php_uname();
             ?>
 

@@ -30,7 +30,7 @@ $block_props = get_block_wrapper_attributes([
         <thead>
             <tr>
                 <?php for ($column = 0; $column < $columns; $column++) : ?>
-                    <th><?= esc_html($cells[$column][0] ?? "") ?></th>
+                    <th><?= wp_kses_post($cells[$column][0] ?? "") ?></th>
                 <?php endfor; ?>
             </tr>
         </thead>
@@ -40,7 +40,7 @@ $block_props = get_block_wrapper_attributes([
         <?php for ($row = $headerRow ? 1 : 0; $row < $rows; $row++) : ?>
             <tr>
                 <?php for ($column = 0; $column < $columns; $column++) : ?>
-                    <td><?= esc_html($cells[$column][$row] ?? "") ?></td>
+                    <td><?= wp_kses_post($cells[$column][$row] ?? "") ?></td>
                 <?php endfor; ?>
             </tr>
         <?php endfor; ?>

@@ -89,7 +89,7 @@ add_action("rest_api_init", function () {
             "settings" => ["type" => "string", "required" => true, "pattern" => "^[a-f0-9]{32}$"],
         ],
         "callback" => function (WP_REST_Request $request) {
-            $dir = __DIR__ . "/build/blocks/wpt-posts/php/";
+            $dir = __DIR__ . "/build/blocks/WPT-Posts/php/";
             require_once $dir . "query.php";
             require_once $dir . "helpers.php";
 
