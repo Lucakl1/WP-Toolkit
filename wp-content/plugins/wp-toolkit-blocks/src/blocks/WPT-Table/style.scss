@@ -8,7 +8,6 @@
         // Use the "Border Width" setting, or 1px if it isn't set
         // --i-b-tw = inner border top width, --i-b-rw = right, --i-b-bw = bottom, --i-b-lw = left
         border-width: var(--i-b-tw, 1px) var(--i-b-rw, 1px) var(--i-b-bw, 1px) var(--i-b-lw, 1px);
-        text-align: left;
     }
 
     // --o-b-bw = outer border bottom width
