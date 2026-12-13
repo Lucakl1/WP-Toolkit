@@ -2,45 +2,23 @@ import "./editor.scss";
 
 import { useBlockProps, InspectorControls, RichText } from "@wordpress/block-editor";
 import { PanelBody, TextControl, ToggleControl } from "@wordpress/components";
-import { useState, useEffect } from "@wordpress/element";
+import { useState } from "@wordpress/element";
 import { labelWithInfoBox, colors, cleanValue } from "../../js/InspectorControlsHelper";
-import { ResponsiveStyleSettings, useResponsiveStyles } from "../../js/InspectorControlsResponsiveHelpers";
+import { ResponsiveStyleSettings, useResponsiveStyles, useStyleBreakpointLoader } from "../../js/InspectorControlsResponsiveHelpers";
 import { WPTColor, WPTTextControl, WPTSelector, WPTBoxControl } from "../../js/components/InspectorControlsStyleFields";
 import { TextStyles } from "../../js/components/InspectorControlsStyleGroups";
-import { generateCSS } from "../../js/styleGenerator";
 import { useSquaresButtons } from "./helpers/squareGrid";
 import { useToolbar } from "./helpers/toolBar";
 
 export default function Edit({ attributes, setAttributes, clientId }) {
     const blockName = "wpt-table";
-    const { breakPoints, generatedCSS, rows, columns, headerRow, cells } = attributes;
-
-    const { squaresButtons } = useSquaresButtons(attributes, setAttributes);
-
-    // A getter and setter for the current responsive breakpoint
-    const [currentBreakpoint, setCurrentBreakpoint] = useState("desktop");
-
-    //A list of the different breakpoints names
-    const responsiveness = [
-        { label: "Desktop", value: "desktop" },
-    ];
-    for (const [breakpoint] of Object.entries(breakPoints)) {
-        responsiveness.push({ label: breakpoint.charAt(0).toUpperCase() + breakpoint.slice(1), value: breakpoint });
-    }
-
-    //CSS generator
-    const css = generateCSS(attributes, breakPoints);
-    useEffect(() => {
-        if (css !== generatedCSS) {
-            setAttributes({ generatedCSS: css });
-        }
-    }, [css, generatedCSS]);
-    const editorCSS = `body [data-block="${clientId}"].wp-block{${css}}`;
-
+    //Helper functions fore the breakpoint and the generated css
+    const { breakPoints, currentBreakpoint, setCurrentBreakpoint, responsiveness, editorCSS } = useStyleBreakpointLoader(attributes, setAttributes, clientId);
     //Importing helper functions fore responsive styles
     const responsiveHelperFunctions = useResponsiveStyles(attributes, setAttributes, currentBreakpoint, responsiveness);
-    //outcommended right now, maybe usefull later
-    //const { getResponsiveStyle, setResponsiveStyle, hasOwnResponsiveStyle, resetResponsiveStyle } = responsiveHelperFunctions;
+
+    const { rows, columns, headerRow, cells } = attributes;
+    const { squaresButtons } = useSquaresButtons(attributes, setAttributes);
 
     const [seeTabel, setSeeTabel] = useState(false);
     const seeTabelCSS = `body [data-block="${clientId}"].wp-block{th,td{

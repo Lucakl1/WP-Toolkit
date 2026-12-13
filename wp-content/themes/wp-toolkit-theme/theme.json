@@ -32,130 +32,28 @@
           "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
         },
         {
-          "slug": "mark-pro",
-          "name": "Mark Pro",
-          "fontFamily": "'Mark Pro', sans-serif",
+          "slug": "roboto",
+          "name": "Roboto",
+          "fontFamily": "Roboto, sans-serif",
           "fontFace": [
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "100",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Thin.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Thin.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "100",
-              "fontStyle": "italic",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-ThinItalic.woff2",
-                "file:./assets/fonts/markpro/MarkPro-ThinItalic.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "300",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Book.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Book.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "300",
-              "fontStyle": "italic",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-BookItalic.woff2",
-                "file:./assets/fonts/markpro/MarkPro-BookItalic.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "400",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro.woff2",
-                "file:./assets/fonts/markpro/MarkPro.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "400",
-              "fontStyle": "italic",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Italic.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Italic.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "500",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Medium.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Medium.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "500",
-              "fontStyle": "italic",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-MediumItalic.woff2",
-                "file:./assets/fonts/markpro/MarkPro-MediumItalic.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "700",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Bold.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Bold.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "700",
-              "fontStyle": "italic",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-BoldItalic.woff2",
-                "file:./assets/fonts/markpro/MarkPro-BoldItalic.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "800",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Heavy.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Heavy.otf"
-              ]
-            },
-            {
-              "fontFamily": "Mark Pro",
-              "fontWeight": "900",
-              "fontStyle": "normal",
-              "fontDisplay": "swap",
-              "src": [
-                "file:./assets/fonts/markpro/MarkPro-Black.woff2",
-                "file:./assets/fonts/markpro/MarkPro-Black.otf"
-              ]
-            }
+            { "fontFamily": "Roboto", "fontWeight": "100", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "200", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "300", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "800", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "900", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "100", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "200", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "300", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "400", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "500", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "600", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "700", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "800", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] },
+            { "fontFamily": "Roboto", "fontWeight": "900", "fontStyle": "italic", "fontDisplay": "swap", "src": ["file:./assets/fonts/roboto/Roboto-Italic-VariableFont_wdth,wght.woff2"] }
           ]
         }
       ],
@@ -200,7 +98,7 @@
       "text": "var(--wp--preset--color--color-text, #333333)"
     },
     "typography": {
-      "fontFamily": "var(--wp--preset--font-family--mark-pro)",
+      "fontFamily": "var(--wp--preset--font-family--roboto)",
       "fontSize": "var(--wp--preset--font-size--p)",
       "lineHeight": "1.2"
     },

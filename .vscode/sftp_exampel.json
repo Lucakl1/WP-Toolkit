@@ -8,7 +8,7 @@
     "remotePath": "/public_html/",
     "watcher": {
         "files": "wp-content/{themes/wp-toolkit-theme/{assets,templates}/**,themes/wp-toolkit-theme/{functions.php,theme.json,screenshot.png,style.css},plugins/wp-toolkit-blocks/{build/**,wp-toolkit-blocks.php}}",
-        "autoUpload": true,
+        "autoUpload": false,
         "autoDelete": false
     },
     "ignore": [

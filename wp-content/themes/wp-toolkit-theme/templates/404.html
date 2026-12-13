@@ -1,29 +1,23 @@
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+<!-- wp:template-part {"slug":"header","theme":"wp-toolkit-theme","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","textAlign":"center","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}}} -->
-<main class="wp-block-group has-text-align-center" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)">
+<!-- wp:group {"tagName":"main","className":"has-text-align-center","style":{"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|70"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group has-text-align-center" style="padding-top:var(--wp--preset--spacing--70);padding-bottom:var(--wp--preset--spacing--70)"><!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"6rem","fontWeight":"700"}},"textColor":"neutral-300"} -->
+<h1 class="wp-block-heading has-neutral-300-color has-text-color" style="font-size:6rem;font-weight:700">404</h1>
+<!-- /wp:heading -->
 
-  <!-- wp:heading {"level":1,"textColor":"neutral-300","style":{"typography":{"fontSize":"6rem","fontWeight":"700"}}} -->
-  <h1 class="wp-block-heading has-neutral-300-color has-text-color" style="font-size:6rem;font-weight:700">404</h1>
-  <!-- /wp:heading -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Siden blev ikke fundet</h2>
+<!-- /wp:heading -->
 
-  <!-- wp:heading {"level":2} -->
-  <h2 class="wp-block-heading">Siden blev ikke fundet</h2>
-  <!-- /wp:heading -->
+<!-- wp:paragraph {"textColor":"neutral-900"} -->
+<p class="has-neutral-900-color has-text-color">Den side du leder efter eksisterer ikke eller er blevet flyttet.</p>
+<!-- /wp:paragraph -->
 
-  <!-- wp:paragraph {"textColor":"neutral-900"} -->
-  <p class="has-neutral-900-color has-text-color">Den side du leder efter eksisterer ikke eller er blevet flyttet.</p>
-  <!-- /wp:paragraph -->
-
-  <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
-  <div class="wp-block-buttons">
-    <!-- wp:button {"backgroundColor":"brand-1","textColor":"neutral-100"} -->
-    <div class="wp-block-button"><a class="wp-block-button__link has-neutral-100-color has-brand-1-background-color has-text-color has-background" href="/">Gå til forsiden</a></div>
-    <!-- /wp:button -->
-  </div>
-  <!-- /wp:buttons -->
-
-</main>
+<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}},"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:button {"backgroundColor":"brand-1","textColor":"neutral-100"} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-neutral-100-color has-brand-1-background-color has-text-color has-background wp-element-button" href="/">Gå til forsiden</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","theme":"wp-toolkit-theme","tagName":"footer"} /-->

@@ -7,10 +7,15 @@ import {
 /* eslint-enable @wordpress/no-unsafe-wp-apis */
 import { colors, labelWithInfoBox, cleanValue } from "./InspectorControlsHelper";
 import { useDispatch } from "@wordpress/data";
+import { generateCSS } from "../js/styleGenerator";
+import { useState, useEffect } from "@wordpress/element";
 
 /**
  * Which breakpoint is selected, and getting/setting styles for that breakpoint.
  * Must be called inside a component (e.g. at the top of Edit), like any other hook.
+ *
+ * Get individuel functions like this
+ * const { getResponsiveStyle, setResponsiveStyle, hasOwnResponsiveStyle, resetResponsiveStyle } = useResponsiveStyles(...);
  *
  * @param {Object}   attributes        - The block's attributes (needs breakPoints and responsiveStyles)
  * @param {Function} setAttributes     - The block's setAttributes function
@@ -240,3 +245,32 @@ function ResponsiveStyleSettings({ breakPoints, setAttributes, currentBreakpoint
     );
 }
 export { ResponsiveStyleSettings };
+
+function useStyleBreakpointLoader(attributes, setAttributes, clientId) {
+    const { breakPoints, generatedCSS } = attributes;
+
+    //A getter and setter for the current responsive breakpoint
+    //Used in the ResponsiveStyleSettings component
+    const [currentBreakpoint, setCurrentBreakpoint] = useState("desktop");
+
+    //A list of the different breakpoints names
+    //Dont add anything to this list if you want more breakpoints add them in the block.json file
+    const responsiveness = [
+        { label: "Desktop", value: "desktop" },
+    ];
+    for (const [breakpoint] of Object.entries(breakPoints)) {
+        responsiveness.push({ label: breakpoint.charAt(0).toUpperCase() + breakpoint.slice(1), value: breakpoint });
+    }
+
+    //CSS generator
+    const css = generateCSS(attributes, breakPoints);
+    useEffect(() => {
+        if (css !== generatedCSS) {
+            setAttributes({ generatedCSS: css });
+        }
+    }, [css, generatedCSS]);
+    const editorCSS = `body [data-block="${clientId}"].wp-block{${css}}`;
+
+    return { breakPoints, currentBreakpoint, setCurrentBreakpoint, responsiveness, editorCSS };
+}
+export { useStyleBreakpointLoader };
