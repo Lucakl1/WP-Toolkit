@@ -70,6 +70,7 @@ if (isDev) {
         esbuild.context(jsOptions),
     ]);
     await Promise.all(contexts.map((context) => context.watch()));
+    // eslint-disable-next-line no-console
     console.log("Watching for changes... (Ctrl+C to stop)");
 } else {
     //esbuild.build() means "build once and stop."

@@ -27,7 +27,7 @@
         "README.md",
         "LICENSE"
     ],
-    "uploadOnSave": true,
+    "uploadOnSave": false,
     "useTempFile": false,
     "openSsh": false
 }

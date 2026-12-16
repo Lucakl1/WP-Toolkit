@@ -72,6 +72,8 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.HETZNER_PASSWORD }}
         run: |
           lftp <<EOF
+          # Connect with ssh, and only if the server's key matches the one in known_hosts (else the deploy stops)
+          # -a and -x turn off agent and X11 forwarding, since the deploy doesn't need them
           set sftp:connect-program "ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           set cmd:fail-exit yes
 
@@ -79,8 +81,7 @@ jobs:
 
           # Theme: synchronize generated directories
           # Only css and js are built here, so the fonts folder on the server is left alone
-          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/css themes/wp-toolkit-theme/assets/css
-          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets/js themes/wp-toolkit-theme/assets/js
+          mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/assets themes/wp-toolkit-theme/assets
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/templates themes/wp-toolkit-theme/templates
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/parts themes/wp-toolkit-theme/parts
           mirror --reverse --delete --verbose wp-content/themes/wp-toolkit-theme/patterns themes/wp-toolkit-theme/patterns
@@ -94,7 +95,8 @@ jobs:
           # Plugin: synchronize build directory
           mirror --reverse --delete --verbose wp-content/plugins/wp-toolkit-blocks/build plugins/wp-toolkit-blocks/build
 
-          # Plugin: upload main PHP file
+          # Plugin: upload individual files
+          put -O plugins/wp-toolkit-blocks wp-content/plugins/wp-toolkit-blocks/menu.php
           put -O plugins/wp-toolkit-blocks wp-content/plugins/wp-toolkit-blocks/wp-toolkit-blocks.php
 
           bye
