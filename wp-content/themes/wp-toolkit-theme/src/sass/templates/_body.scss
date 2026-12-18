@@ -1,3 +1,5 @@
+@use "../abstracts/variables" as *;
+
 .wp-site-blocks {
   display: flex;
   flex-direction: column;
@@ -11,3 +13,14 @@
     min-height: calc(100vh - var(--wp-admin--admin-bar--height));
   }
 }
+
+// ".wp-site-blocks" so it beats WordPress's constrained layout max-width
+.wp-site-blocks > main {
+  // Full width, so backgrounds go from side to side,
+  // but the padding keeps the content in the content width
+  > * {
+    width: 100%;
+    max-width: none;
+    padding: var(--wpt-theme--global--padding-vertical) max(calc((100% - #{$contentWidth}) / 2), var(--wpt-theme--global--padding-horizontal));
+  }
+} 

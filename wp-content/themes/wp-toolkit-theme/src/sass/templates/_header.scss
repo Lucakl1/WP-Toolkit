@@ -1,4 +1,5 @@
 @use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
 
 header {
   width: 100%;
@@ -7,21 +8,21 @@ header {
 // Called "Header" in editor
 header > div,
 .header {
-  padding: 16px var(--wpt-theme--global--padding-outer);
+  padding: 16px var(--wpt-theme--global--padding-horizontal);
   width: 100%;
 
   // Called "Content-width (section)" in editor
   > div {
     width: 100%;
     margin: 0 auto;
-    max-width: var(--wpt-theme--global--size);
+    max-width: $contentWidth;
   }
 }
 
 // Mobile burger menu
 // Same selector as WordPress + "header", so it overwrite the default padding
 header .wp-block-navigation__responsive-container.is-menu-open:not(.disable-default-overlay) {
-  padding: 16px var(--wpt-theme--global--padding-outer);
+  padding: 16px var(--wpt-theme--global--padding-horizontal);
   
   // Menu items to the left
   --navigation-layout-justification-setting: flex-start;
@@ -30,6 +31,6 @@ header .wp-block-navigation__responsive-container.is-menu-open:not(.disable-defa
   .wp-block-navigation__responsive-container-close {
     position: fixed;
     top: var(--wpt-menu-close-top, 16px);
-    right: var(--wpt-menu-close-right, var(--wpt-theme--global--padding-outer));
+    right: var(--wpt-menu-close-right, var(--wpt-theme--global--padding-horizontal));
   }
 }

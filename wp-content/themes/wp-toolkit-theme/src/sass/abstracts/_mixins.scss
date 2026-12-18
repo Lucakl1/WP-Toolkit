@@ -1,4 +1,4 @@
-@use "themeSettings" as *;
+@use "variables" as *;
 
 @mixin for-mobile {
   @media (max-width: $mobileWidth) { @content; }

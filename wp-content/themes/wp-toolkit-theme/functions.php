@@ -29,6 +29,18 @@ add_filter( "get_block_template", function ($block_template) {
     return $block_template;
 });
 
+// Remove the Post Content block's wrapper div, so the content sits directly in main
+add_filter("render_block_core/post-content", function ($block_content) {
+    $start = strpos($block_content, ">") + 1;
+    $end = strrpos($block_content, "</div>");
+
+    if ($end === false) {
+        return $block_content;
+    }
+
+    return substr($block_content, $start, $end - $start);
+});
+
 // Theme templates
 add_filter("get_block_templates", function ($block_templates) {
     $theme_uri = get_template_directory_uri();
