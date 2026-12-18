@@ -86,7 +86,7 @@
     },
     "useRootPaddingAwareAlignments": false,
     "layout": {
-      "contentSize": "var(--wpt-theme--global--size, 1440px)"
+      "contentSize": "var(--wpt-theme--global--size, 1280px)"
     },
     "custom": {
       "image-radius": "8px"

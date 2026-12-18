@@ -1,22 +1,25 @@
-@use "themeSettings" as *;
-@use "mixins" as *;
+$mobileWidth: 768px;
+$tabletWidth: 980px;
+$contentWidth: 1440px;
+$desktopWidth: 1440px;
+
+$paddingHorizontal: 32px;
+$paddingVertical: 32px;
+$paddingHorizontalMobile: 16px;
+$paddingVerticalMobile: 32px;
 
 :root {
-  // Made CSS variables so they can change with screen width
+  // Content Size
+  --wpt-theme--global--size: calc(#{$contentWidth} + var(--wpt-theme--global--padding-horizontal) * 2);
 
+  // Paddings (padding shorthand is vertical first, then horizontal)
+  --wpt-theme--global--padding-vertical: #{$paddingVertical};
+  --wpt-theme--global--padding-horizontal: #{$paddingHorizontal};
+  --wpt-theme--global--padding: var(--wpt-theme--global--padding-vertical) var(--wpt-theme--global--padding-horizontal);
 
-  // Sizes
-  --wpt-theme--global--size: #{$desktopWidth};              //for the page
-  --wpt-theme--global--content-size: #{$contentWidth};      //for the content
-
-  // Paddings
-  --wpt-theme--global--padding-outer: #{$paddingOuter};        //for the page
-  --wpt-theme--global--padding-inner: #{$paddingInner};        //for the content
-  --wpt-theme--global--padding-vertical: #{$paddingVertical};  //for top and bottom
-
-  @include for-mobile {
-    --wpt-theme--global--padding-outer: #{$paddingOuterMobile};
-    --wpt-theme--global--padding-inner: #{$paddingInnerMobile};
+  //Auto switch on devices
+  @media (max-width: $mobileWidth) {
     --wpt-theme--global--padding-vertical: #{$paddingVerticalMobile};
+    --wpt-theme--global--padding-horizontal: #{$paddingHorizontalMobile};
   }
 }

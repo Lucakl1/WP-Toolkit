@@ -1,5 +1,5 @@
 @use "../abstracts/mixins" as *;
-@use "../abstracts/themeSettings" as *;
+@use "../abstracts/variables" as *;
 
 footer {
   width: 100%;
@@ -8,13 +8,13 @@ footer {
 // Called "Footer" in editor
 footer > div,
 .footer {
-  padding: var(--wpt-theme--global--padding-vertical) var(--wpt-theme--global--padding-outer);
+  padding: var(--wpt-theme--global--padding);
   width: 100%;
   
   // Called "Content-width (section)" in editor
   > div {
     width: 100%;
     margin: 0 auto;
-    max-width: var(--wpt-theme--global--size);
+    max-width: $contentWidth;
   }
 }
