@@ -102,7 +102,7 @@ function wpt_searchbar(string $uniq_post_key, string $value) : string {
     ob_start(); ?>
     <form class="wpt-search" role="search">
         <input placeholder="Search" name="<?= $uniq_post_key ?>-search" id="<?= $uniq_post_key ?>-search" type="search" class="search-input" value="<?= esc_attr($value) ?>">
-        <button class="submit-button" type="submit"><?= $searchIcon ?></button>
+        <button class="submit-button" type="submit" aria-label="Search"><?= $searchIcon ?></button>
     </form>
     <?php 
     return ob_get_clean();
@@ -111,16 +111,17 @@ function wpt_searchbar(string $uniq_post_key, string $value) : string {
 /**
  * Returns the post thumbnail inside a picture tag, without width/height attributes
  *
- * @param int $post_ID The post id
+ * @param int  $post_ID The post id
+ * @param bool $lazy    (Optional) Lazy load the image, false fore the first image so it loads right away (Standard = true)
  * @return string Empty if the post has no thumbnail
  */
-function wpt_post_image(int $post_ID) : string {
+function wpt_post_image(int $post_ID, bool $lazy = true) : string {
     ob_start();
     if (has_post_thumbnail($post_ID)): ?>
         <picture class="post-img wp-block-image"> <?=
             // Strip the width/height attributes WordPress adds automatically
             preg_replace('/\s(width|height)="[^"]*"/', "", get_the_post_thumbnail($post_ID, "medium_large", [
-                "loading" => "lazy",
+                "loading" => $lazy ? "lazy" : "eager",
                 "alt" => get_the_title($post_ID),
                 "title" => get_the_title($post_ID),
             ])); ?>
@@ -247,7 +248,9 @@ function wpt_post_excerpt(int $post_ID, string $mode, int $amount_of_words = 30)
  */
 function wpt_post_button(int $post_ID, string $text = "Read more") : string {
     $link = esc_url(get_permalink($post_ID));
+    // The label tells screen readers which post the link goes to, e.g. "Read more: Test13"
+    $label = esc_attr($text . ": " . get_the_title($post_ID));
     $text = esc_html($text);
 
-    return "<a class='post_button wp-element-button' href='$link'>$text</a>";
+    return "<a class='post_button wp-element-button' href='$link' aria-label='$label'>$text</a>";
 }
