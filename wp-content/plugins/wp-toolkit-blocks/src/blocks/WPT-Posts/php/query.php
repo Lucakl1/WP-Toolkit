@@ -177,14 +177,19 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
         ?>
         <div class="posts">
             <?php
+            // Only the first image is loaded right away, the rest are lazy
+            $lazy = false;
+
             // The featured post goes first
             if ($show_featured) {
-                wpt_post_article($featured_ID, $post_structure, $behaviors, "wpt-featured");
+                wpt_post_article($featured_ID, $post_structure, $behaviors, "wpt-featured", $lazy);
+                $lazy = true;
             }
             ?>
             <?php while ( $query->have_posts() ) : $query->the_post();
                 // Each post in here
-                wpt_post_article(get_the_ID(), $post_structure, $behaviors);
+                wpt_post_article(get_the_ID(), $post_structure, $behaviors, "", $lazy);
+                $lazy = true;
             endwhile; ?>
         </div>
         <?php
@@ -203,9 +208,10 @@ function wpt_post_inner(array $attributes, int $current_page = 1, string $page_k
  * @param   array  $post_structure The post parts, already sorted by position
  * @param   array  $behaviors      The block behaviors
  * @param   string $extra_class    Extra class on the article, e.g. "wpt-featured"
+ * @param   bool   $lazy           (Optional) Lazy load the post image (Standard = true)
  * @return  void
  */
-function wpt_post_article(int $post_ID, array $post_structure, array $behaviors, string $extra_class = "") :void {
+function wpt_post_article(int $post_ID, array $post_structure, array $behaviors, string $extra_class = "", bool $lazy = true) :void {
     $classes = trim("wpt-post-item$post_ID $extra_class");
     ?>
     <article class="<?= esc_attr($classes); ?>">
@@ -219,7 +225,7 @@ function wpt_post_article(int $post_ID, array $post_structure, array $behaviors,
             $html = "";
             switch ($key) {
                 case "image":
-                    $html = wpt_post_image($post_ID);
+                    $html = wpt_post_image($post_ID, $lazy);
                     break;
                 case "header":
                     $html = wpt_post_header($post_ID, $behaviors["heading"] ?? "h3");
