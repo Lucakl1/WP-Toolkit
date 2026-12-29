@@ -68,62 +68,64 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 
     return (
         <>
-            <table {...useBlockProps()}>
-                { headerRow && (
-                    <thead>
-                        <tr>
-                            {Array.from({ length: columns }, (_, column) => (
-                                <RichText
-                                    key={column}
-                                    tagName="th"
-                                    value={cells?.[column]?.[0] ?? ""}
-                                    onChange={(value) => updateCell(column, 0, value)}
-                                    allowedFormats={[
-                                        "core/bold",
-                                        "core/italic",
-                                        "core/link",
-                                        "core/footnote",
-                                        "core/text-color",
-                                        "core/code",
-                                        "core/image",
-                                        "core/math",
-                                        "core/strikethrough",
-                                        "core/subscript",
-                                        "core/superscript",
-                                    ]}
-                                />
-                            ))}
-                        </tr>
-                    </thead>
-                )}
-                <tbody>
-                    {Array.from({ length: headerRow ? rows - 1 : rows }, (_, row) => (
-                        <tr key={row}>
-                            {Array.from({ length: columns }, (__, column) => (
-                                <RichText
-                                    key={`${row},${column}`}
-                                    tagName="td"
-                                    value={cells?.[column]?.[row + firstBodyRow] ?? ""}
-                                    onChange={(value) => updateCell(column, row + firstBodyRow, value)}
-                                    allowedFormats={[
-                                        "core/bold",
-                                        "core/italic",
-                                        "core/link",
-                                        "core/footnote",
-                                        "core/text-color",
-                                        "core/code",
-                                        "core/image",
-                                        "core/math",
-                                        "core/strikethrough",
-                                        "core/subscript",
-                                        "core/superscript",
-                                    ]}
-                                />
-                            ))}
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            <div {...useBlockProps()}>
+                <table>
+                    { headerRow && (
+                        <thead>
+                            <tr>
+                                {Array.from({ length: columns }, (_, column) => (
+                                    <RichText
+                                        key={column}
+                                        tagName="th"
+                                        value={cells?.[column]?.[0] ?? ""}
+                                        onChange={(value) => updateCell(column, 0, value)}
+                                        allowedFormats={[
+                                            "core/bold",
+                                            "core/italic",
+                                            "core/link",
+                                            "core/footnote",
+                                            "core/text-color",
+                                            "core/code",
+                                            "core/image",
+                                            "core/math",
+                                            "core/strikethrough",
+                                            "core/subscript",
+                                            "core/superscript",
+                                        ]}
+                                    />
+                                ))}
+                            </tr>
+                        </thead>
+                    )}
+                    <tbody>
+                        {Array.from({ length: headerRow ? rows - 1 : rows }, (_, row) => (
+                            <tr key={row}>
+                                {Array.from({ length: columns }, (__, column) => (
+                                    <RichText
+                                        key={`${row},${column}`}
+                                        tagName="td"
+                                        value={cells?.[column]?.[row + firstBodyRow] ?? ""}
+                                        onChange={(value) => updateCell(column, row + firstBodyRow, value)}
+                                        allowedFormats={[
+                                            "core/bold",
+                                            "core/italic",
+                                            "core/link",
+                                            "core/footnote",
+                                            "core/text-color",
+                                            "core/code",
+                                            "core/image",
+                                            "core/math",
+                                            "core/strikethrough",
+                                            "core/subscript",
+                                            "core/superscript",
+                                        ]}
+                                    />
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
             <style>{ editorCSS }</style>
             { seeTabel && (<style>{ seeTabelCSS }</style>)}
 

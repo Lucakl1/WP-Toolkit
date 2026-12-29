@@ -8,6 +8,11 @@
     .post-img {
         display: block;
         width: 100%;
+
+        img {
+            width: 100%;
+            object-fit: cover;
+        }
     }
 
     .post_button  {
@@ -20,6 +25,8 @@
 		width: 16px;
 		aspect-ratio: 1 / 1;
 		background: transparent;
+        padding: 0;
+        border: 0;
 	}
 
     .wpt-pagination ul {
@@ -51,5 +58,4 @@
         align-items: center;
         list-style: none;
     }
-    
 }
